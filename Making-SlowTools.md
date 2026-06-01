@@ -70,6 +70,24 @@ In this example, we create the "rubbing_sticks" Item exactly like registering an
 
 	.itemUses(50), // Says it'll take 50 'uses' to complete -- roughly 12 seconds
 
+The constructor will assume default values for parameters not provided, as explained in the table above
+
+SlowTools have more functionality, however, here's an example of a SlowTool using all possible parameters:
+
+<img width="529" height="297" alt="image" src="https://github.com/user-attachments/assets/88b9f3ff-f96d-4ab6-a3cd-bbe0697b8508" />
+
+	.itemOutput(Items.DIAMOND, 8) // Says to give 8 Diamonds to the player when finished
+
+	.itemUses(50)
+
+	.usageSound(SoundEvents.SAND_HIT) // Says to play the SAND_HIT sound incrementally as the player uses the item
+
+	.finishSound(SoundEvents.CRAFTER_CRAFT) // Says to play the CRAFTER_CRAFT sound when the player finishes
+
+	.returnItem(Items.STICK, 2), // Says to additionally give the player 2 sticks when finished
+
+
+Otherwise, SlowTools can be manipulated in a similar manner to Items
 
 
 </details>
