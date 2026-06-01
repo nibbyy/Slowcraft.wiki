@@ -33,7 +33,8 @@ Here's a simple example:
   </tr>
   <tr>
     <td>.itemOutput(Item, int)</td>
-    <td>Test</td>
+    <td>* Item: The `Item` to be given to the player when the Craft is finished. i.e. `Items.Diamond`
+* int (Optional): An `int` of the amount of Items to give as `count`</td>
     <td>Germany</td>
   </tr>
   <tr>
