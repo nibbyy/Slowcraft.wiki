@@ -6,15 +6,25 @@
 SlowTools can be made similarly to [creating an Item in Fabric](https://docs.fabricmc.net/develop/items/first-item), but instead of registering a new Item, you create a SlowTool and feed it a small config.
 
 Here's a simple example:
+
 ``public static final Item RUBBING_STICKS = register("rubbing_sticks", properties -> new SlowTool(
+
 	SlowTool.config()
+
 		.itemOutput(Items.DIAMOND, 8)
+
 		.itemUses(50)
+
 		.usageSound(SoundEvents.SAND_HIT)
+
 		.finishSound(SoundEvents.CRAFTER_CRAFT)
+
 		.returnItem(Items.STICK, 2),
+
 	properties
+
 ), new Item.Properties());``
+
 </details>
 
 <details> 
