@@ -7,6 +7,26 @@ SlowTools can be made similarly to [creating an Item in Fabric](https://docs.fab
 
 Here's a simple example:
 
+	public static final Item ITEM_NAME = register("item_name", properties -> new SlowTool(
+
+		SlowTool.config()
+
+			.itemOutput(Item, int)
+
+			.itemUses(int)
+
+			.usageSound(SoundEvent)
+
+			.finishSound(SoundEvent)
+
+			.returnItem(Item, int),
+
+		properties
+
+	), new Item.Properties());
+
+Complicated Example:
+
 	public static final Item RUBBING_STICKS = register("rubbing_sticks", properties -> new SlowTool(
 
 		SlowTool.config()
