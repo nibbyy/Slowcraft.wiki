@@ -25,25 +25,23 @@ Here's a simple example:
 
 	), new Item.Properties());
 
-Complicated Example:
-
-	public static final Item RUBBING_STICKS = register("rubbing_sticks", properties -> new SlowTool(
-
-		SlowTool.config()
-
-			.itemOutput(Items.DIAMOND, 8)
-
-			.itemUses(50)
-
-			.usageSound(SoundEvents.SAND_HIT)
-
-			.finishSound(SoundEvents.CRAFTER_CRAFT)
-
-			.returnItem(Items.STICK, 2),
-
-		properties
-
-	), new Item.Properties());
+<table>
+  <tr>
+    <th>Company</th>
+    <th>Contact</th>
+    <th>Country</th>
+  </tr>
+  <tr>
+    <td>Alfreds Futterkiste</td>
+    <td>Maria Anders</td>
+    <td>Germany</td>
+  </tr>
+  <tr>
+    <td>Centro comercial Moctezuma</td>
+    <td>Francisco Chang</td>
+    <td>Mexico</td>
+  </tr>
+</table>
 
 </details>
 
