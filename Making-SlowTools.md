@@ -1,11 +1,7 @@
 A list of tutorial pages for Slowcraft versions:
 
 <details> 
-  <summary>Q1: What is the best Language in the World? </summary>
-   A1: JavaScript 
-</details>
-
-[spoiler]
+  <summary>1.21.1 -- v0.1 (Old)</summary>
 This version of the mod is old
 
 Minecraft version: 1.21.1
@@ -37,4 +33,4 @@ If you're generating your recipes via code, you'll have to add the component to 
 Drawbacks?
 - Slow Tools require a Material to function, hard-set to SlowMaterial in the SlowTool Class constructor
 - Requires manually setting the damage component through recipe definition
-[spoiler]
+</details>
