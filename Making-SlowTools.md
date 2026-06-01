@@ -1,9 +1,18 @@
 ## A list of tutorial pages for Slowcraft versions
 
 <details>
+  <summary>26.1.2 -- v0.3</summary>
+boo
+</details>
+
+<details>
   <summary>26.1.2 -- v0.2</summary>
 
-SlowTools can be made similarly to [creating an Item in Fabric](https://docs.fabricmc.net/develop/items/first-item), but instead of registering a new Item, you create a SlowTool and feed it a small config.
+Making Slow Tools is easy! ... But it isn't data-driven, you'll need to implement Slowcraft into your mod.
+
+For the time being, use [Modrinth Maven](https://support.modrinth.com/en/articles/8801191-modrinth-maven) to add Slowcraft as a dependency to your project.
+
+The SlowTool Class extends Item, and can be made similarly to [creating an Item in Fabric](https://docs.fabricmc.net/develop/items/first-item), but instead of registering a new Item, you create a SlowTool and feed it a small config.
 
 Here's a simple example:
 
