@@ -33,14 +33,28 @@ Here's a simple example:
   </tr>
   <tr>
     <td>.itemOutput(Item, int)</td>
-    <td>* Item: The `Item` to be given to the player when the Craft is finished. i.e. `Items.Diamond`
-* int (Optional): An `int` of the amount of Items to give as `count`</td>
-    <td>Germany</td>
+    <td>The Item to give the player when the Craft is finished; int is an optional amount of the Item to give</td>
+    <td>Yes</td>
   </tr>
   <tr>
-    <td>Centro comercial Moctezuma</td>
-    <td>Francisco Chang</td>
-    <td>Mexico</td>
+    <td>.itemUses(int)</td>
+    <td>The amount of uses it takes for the item to finish Crafting. Slow Tools progress at a rate of tps % 5, about 4 times per second, so an itemUses of 240 will require 60 seconds to finish</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>.usageSound(SoundEvent)</td>
+    <td>The sound to play incrementally as the player holds right click (Crafts). Default SoundEvent is SoundEvents.BRUSH_GENERIC</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td>.finishSound(SoundEvent)</td>
+    <td>The sound to play when the player finishes the Craft. Default SoundEvent is SoundEvents.BUBBLE_POP</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td>.returnItem(Item, int></td>
+    <td>An optional item to give to the player as well when the item is finished. Intended to be used to return tools when finished; int is an optional amount of the item to return to the player</td>
+    <td>No</td>
   </tr>
 </table>
 
