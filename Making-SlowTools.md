@@ -58,6 +58,13 @@ Here's a simple example:
   </tr>
 </table>
 
+### Examples
+
+SlowTools only require two parameters: the Item to give the player, and the amount of uses (time) it takes to finish it. A SlowTool can be as simple as:
+
+<img width="435" height="227" alt="image" src="https://github.com/user-attachments/assets/840ab63b-160a-428c-8d96-c61b0a45bb48" />
+
+
 </details>
 
 <details> 
