@@ -7,7 +7,7 @@ SlowTools can be made similarly to [creating an Item in Fabric](https://docs.fab
 
 Here's a simple example:
 
-``public static final Item RUBBING_STICKS = register("rubbing_sticks", properties -> new SlowTool(
+public static final Item RUBBING_STICKS = register("rubbing_sticks", properties -> new SlowTool(
 
 	SlowTool.config()
 
@@ -23,7 +23,7 @@ Here's a simple example:
 
 	properties
 
-), new Item.Properties());``
+), new Item.Properties());
 
 </details>
 
