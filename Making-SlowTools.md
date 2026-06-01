@@ -27,13 +27,13 @@ Here's a simple example:
 
 <table>
   <tr>
-    <th>Company</th>
-    <th>Contact</th>
-    <th>Country</th>
+    <th>Parameter</th>
+    <th>Information</th>
+    <th>Required</th>
   </tr>
   <tr>
-    <td>Alfreds Futterkiste</td>
-    <td>Maria Anders</td>
+    <td>.itemOutput(Item, int)</td>
+    <td>Test</td>
     <td>Germany</td>
   </tr>
   <tr>
