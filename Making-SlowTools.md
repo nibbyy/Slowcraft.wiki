@@ -89,6 +89,8 @@ SlowTools have more functionality, however, here's an example of a SlowTool usin
 
 Otherwise, SlowTools can be manipulated in a similar manner to Items
 
+Note: When creating a recipe for a SlowTool, do not include damage or max_damage values. Those are determined by the SlowTool item registration above.
+
 
 </details>
 
