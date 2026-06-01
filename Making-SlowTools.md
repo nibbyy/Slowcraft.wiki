@@ -1,5 +1,10 @@
 ## A list of tutorial pages for Slowcraft versions
 
+<details>
+  <summary>26.1.2 -- v0.2</summary>
+Hi :)
+</details>
+
 <details> 
   <summary>1.21.1 -- v0.1 (Old)</summary>
 This version of the mod is old
