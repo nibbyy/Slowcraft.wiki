@@ -5,6 +5,6 @@ Slow Tools are intermediary items which require holding down right click to fini
 This Wiki will attempt to walk the user through creating their own SlowTools.
 
 Credit
-FlowerChild - An inspiration who continues to bloom. May they rest in peace.
-BTW CE 3.0 Community - Art assets
-Ivangeevo - Item logic assistance
+* * FlowerChild - An inspiration who continues to bloom. May they rest in peace.
+* * BTW CE 3.0 Community - Art assets
+* * Ivangeevo - Item logic assistance
