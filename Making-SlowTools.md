@@ -2,7 +2,7 @@
 
 <details>
   <summary>26.1.2 -- v0.2</summary>
-Hi :)
+SlowTools can be made by [registering an Item in Fabric](https://docs.fabricmc.net/develop/items/first-item)
 </details>
 
 <details> 
