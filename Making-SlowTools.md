@@ -52,7 +52,7 @@ Here's a simple example:
     <td>No</td>
   </tr>
   <tr>
-    <td>.returnItem(Item, int></td>
+    <td>.returnItem(Item, int)</td>
     <td>An optional item to give to the player as well when the item is finished. Intended to be used to return tools when finished; int is an optional amount of the item to return to the player</td>
     <td>No</td>
   </tr>
