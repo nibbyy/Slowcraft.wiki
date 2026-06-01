@@ -64,6 +64,11 @@ SlowTools only require two parameters: the Item to give the player, and the amou
 
 <img width="435" height="227" alt="image" src="https://github.com/user-attachments/assets/840ab63b-160a-428c-8d96-c61b0a45bb48" />
 
+In this example, we create the "rubbing_sticks" Item exactly like registering an Item in Fabric, but instead of registering an Item we register a SlowTool and feed it the config:
+	.itemOutput(Items.DIAMOND) // Says to give the player a Diamond when finished
+	.itemUses(50), // Says it'll take 50 'uses' to complete -- roughly 12 seconds
+
+
 
 </details>
 
