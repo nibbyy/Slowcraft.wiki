@@ -1,4 +1,4 @@
-# A list of tutorial pages for Slowcraft versions
+### A list of tutorial pages for Slowcraft versions
 
 <details> 
   <summary>**1.21.1 -- v0.1 (Old)**</summary>
