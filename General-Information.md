@@ -1,0 +1,10 @@
+Slowcraft is a library mod for creating SlowTools, 'Progressive Crafting' items inspired by the [Knitting](https://wiki.btwce.com/view/Knitting) systems from the [Better Than Wolves](https://wiki.btwce.com/view/Main_Page) mod.
+
+Slow Tools are intermediary items which require holding down right click to finish a 'progress bar' as represented by their durability. Upon completion, the tool is replaced with the finished item.
+
+This Wiki will attempt to walk the user through creating their own SlowTools.
+
+Credit
+FlowerChild - An inspiration who continues to bloom. May they rest in peace.
+BTW CE 3.0 Community - Art assets
+Ivangeevo - Item logic assistance
