@@ -12,7 +12,7 @@ Making Slow Tools is easy! ... But it isn't data-driven, you'll need to implemen
 
 For the time being, use [Modrinth Maven](https://support.modrinth.com/en/articles/8801191-modrinth-maven) to add Slowcraft as a dependency to your project.
 
-The SlowTool Class extends Item, and can be made similarly to [creating an Item in Fabric](https://docs.fabricmc.net/develop/items/first-item), but instead of registering a new Item, you create a SlowTool and feed it a small config.
+The SlowTool Class extends the Item Class, and can be made similarly to [creating an Item in Fabric](https://docs.fabricmc.net/develop/items/first-item), but instead of registering a new Item, you create a SlowTool and feed it a small config.
 
 Here's a simple example:
 
