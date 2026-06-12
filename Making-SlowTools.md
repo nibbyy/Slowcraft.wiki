@@ -36,7 +36,7 @@ Here's a simple example:
   </tr>
   <tr>
     <td>.itemOutput(Item, int)</td>
-    <td>The Item to give the player when the Craft is finished; int is an optional amount of the Item to give. It can accept any number of .itemOutput fields, allowing you to give multiple items for finishing a craft, but requires at least one.</td>
+    <td>The Item to give the player when the Craft is finished; int is an optional amount of the Item to give. It can accept up to 4 .itemOutput fields, but requires at least one.</td>
     <td>Yes</td>
   </tr>
   <tr>
@@ -60,6 +60,8 @@ Here's a simple example:
     <td>No</td>
   </tr>
 </table>
+
+**Note:** As of 0.4, Slowtools may only have at most 4 .itemOutput's
 
 ### Examples
 
