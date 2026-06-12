@@ -1,7 +1,7 @@
 ## A list of tutorial pages for Slowcraft versions
 
 <details>
-  <summary>26.1.2 -- v0.3 and beyond</summary>
+  <summary>26.1.2 -- v0.4</summary>
 Making Slow Tools is easy! ... But it isn't data-driven, you'll need to implement Slowcraft into your mod.
 
 For the time being, use [Modrinth Maven](https://support.modrinth.com/en/articles/8801191-modrinth-maven) to add Slowcraft as a dependency to your project.
@@ -62,6 +62,96 @@ Here's a simple example:
 </table>
 
 **Note:** As of 0.4, Slowtools may only have at most 4 .itemOutput's
+
+### Examples
+
+SlowTools only require two parameters: the Item to give the player, and the amount of time it takes to finish it. A SlowTool can be as simple as:
+
+<img width="434" height="227" alt="Simple SlowTool" src="https://github.com/user-attachments/assets/a544adcf-4b41-4996-b05c-02d4263cf3f2"/>
+
+In this example, we create the "rubbing_sticks" Item exactly like registering an Item in Fabric, but instead of registering an Item we register a SlowTool and feed it the config:
+
+	.itemOutput(Items.IRON_INGOT) // Says to give the player a Diamond when finished
+
+	.useTime(30), // Says it'll take 30 seconds to complete
+
+The constructor will assume default values for parameters not provided, as explained in the table above
+
+SlowTools have more functionality, however, here's an example of a SlowTool using more parameters:
+
+<img width="581" height="319" alt="Complex Slowtool" src="https://github.com/user-attachments/assets/f18ef9ee-fd96-4acd-9e69-de2a663bcdcb" />
+
+	.itemOutput(Items.IRON_INGOT, 8) // Says to give 8 Iron Ingots
+
+	.itemOutput(Items.STICK, 2) // Second item output
+
+	.itemOutput(Items.DIAMOND) // Third item output, constructor assumes to give only 1
+
+	.itemUses(50)
+
+	.usageSound(SoundEvents.UI_LOOM_SELECT_PATTERN) // Says to play this sound incrementally as the player uses the item
+
+	.finishSound(SoundEvents.FIRECHARGE_USE) // Says to play this sound sound when the player finishes
+
+
+Otherwise, SlowTools can be manipulated in a similar manner to Items
+
+**Note:** When creating a recipe for a SlowTool, do not include damage or max_damage values. Those are determined by the SlowTool item registration above.
+
+</details>
+
+  <summary>26.1.2 -- v0.3</summary>
+Making Slow Tools is easy! ... But it isn't data-driven, you'll need to implement Slowcraft into your mod.
+
+For the time being, use [Modrinth Maven](https://support.modrinth.com/en/articles/8801191-modrinth-maven) to add Slowcraft as a dependency to your project.
+
+The SlowTool Class extends the Item Class, and can be made similarly to [creating an Item in Fabric](https://docs.fabricmc.net/develop/items/first-item), but instead of registering a new Item, you create a SlowTool and feed it a small config.
+
+Here's a simple example:
+
+	public static final Item ITEM_NAME = register("item_name", properties -> new SlowTool(
+
+		SlowTool.config()
+
+			.itemOutput(Item, int)
+
+			.useTime(int)
+
+			.usageSound(SoundEvent)
+
+			.finishSound(SoundEvent),
+
+		properties
+
+	), new Item.Properties());
+
+<table>
+  <tr>
+    <th>Parameter</th>
+    <th>Information</th>
+    <th>Required</th>
+  </tr>
+  <tr>
+    <td>.itemOutput(Item, int)</td>
+    <td>The Item to give the player when the Craft is finished; int is an optional amount of the Item to give. It can accept up to 4 .itemOutput fields, but requires at least one.</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>.useTime(int)</td>
+    <td>The amount of seconds it takes for the item to finish Crafting the Slow Tool</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>.usageSound(SoundEvent)</td>
+    <td>The sound to play incrementally as the player holds right click (Crafts). Default SoundEvent is SoundEvents.BRUSH_GENERIC</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td>.finishSound(SoundEvent)</td>
+    <td>The sound to play when the player finishes the Craft. Default SoundEvent is SoundEvents.BUBBLE_POP</td>
+    <td>No</td>
+  </tr>
+</table>
 
 ### Examples
 
