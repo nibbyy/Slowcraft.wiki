@@ -1,7 +1,7 @@
 ## A list of tutorial pages for Slowcraft versions
 
 <details>
-  <summary>26.1.2 -- v0.3</summary>
+  <summary>26.1.2 -- v0.3/0.4</summary>
 Making Slow Tools is easy! ... But it isn't data-driven, you'll need to implement Slowcraft into your mod.
 
 For the time being, use [Modrinth Maven](https://support.modrinth.com/en/articles/8801191-modrinth-maven) to add Slowcraft as a dependency to your project.
@@ -21,6 +21,8 @@ Here's a simple example:
 			.usageSound(SoundEvent)
 
 			.finishSound(SoundEvent)
+
+			.excludeFromJEI
 
 		properties
 
@@ -50,6 +52,11 @@ Here's a simple example:
   <tr>
     <td>.finishSound(SoundEvent)</td>
     <td>The sound to play when the player finishes the Craft. Default SoundEvent is SoundEvents.BUBBLE_POP</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td>.excludeFromJEI</td>
+    <td>Excludes this Slowtool from being added to the JEI Progressive Crafting recipe category; does nothing if JEI is not installed.</td>
     <td>No</td>
   </tr>
 </table>
