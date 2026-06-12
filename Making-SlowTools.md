@@ -99,7 +99,7 @@ Otherwise, SlowTools can be manipulated in a similar manner to Items
 **Note:** When creating a recipe for a SlowTool, do not include damage or max_damage values. Those are determined by the SlowTool item registration above.
 
 </details>
-
+<details>
   <summary>26.1.2 -- v0.3</summary>
 Making Slow Tools is easy! ... But it isn't data-driven, you'll need to implement Slowcraft into your mod.
 
