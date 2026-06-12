@@ -10,7 +10,7 @@ The SlowTool Class extends the Item Class, and can be made similarly to [creatin
 
 Here's a simple example:
 
-	public static final Item ITEM_NAME = register("item_name", properties -> new SlowTool(
+	public static final SlowTool ITEM_NAME = register("item_name", properties -> new SlowTool(
 
 		SlowTool.config()
 
@@ -22,7 +22,7 @@ Here's a simple example:
 
 			.finishSound(SoundEvent)
 
-			.excludeFromJEI
+			.excludeFromJEI,
 
 		properties
 
