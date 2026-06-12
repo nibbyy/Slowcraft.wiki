@@ -75,7 +75,7 @@ In this example, we create the "rubbing_sticks" Item exactly like registering an
 
 The constructor will assume default values for parameters not provided, as explained in the table above
 
-SlowTools have more functionality, however, here's an example of a SlowTool using all possible parameters:
+SlowTools have more functionality, however, here's an example of a SlowTool using more parameters:
 
 <img width="581" height="319" alt="Complex Slowtool" src="https://github.com/user-attachments/assets/f18ef9ee-fd96-4acd-9e69-de2a663bcdcb" />
 
