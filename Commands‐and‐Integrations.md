@@ -15,7 +15,7 @@ This lists:
 
 The command only displays information and doesn't require operator permissions.
 
-## Giving yourself a SlowTool
+## Giving a Data-driven SlowTool
 
 ```text
 /slowcraft give examplemod:string_weaving
@@ -31,13 +31,15 @@ The command suggests loaded definition IDs as you type and checks that the chose
 
 If you run the command from the server console, you'll need to specify a player.
 
-## Using vanilla `/give`
+### Using Vanilla `/give`
 
 You can also create a data-driven SlowTool with Minecraft's regular `/give` command:
 
 ```text
 /give @s slowcraft:slowtool[slowcraft:slow_tool='examplemod:string_weaving']
 ```
+
+## Giving Java-driven SlowTools
 
 Java-driven SlowTools use their normal registered item IDs:
 
