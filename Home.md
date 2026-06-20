@@ -17,7 +17,7 @@ Data-driven SlowTools require no Java or custom item registration.
 
 ### Mod developers
 
-- [Java-Driven SlowTools](Java-Driven-SlowTools)
+- [Java-Driven SlowTools](https://github.com/nibbyy/Slowcraft/wiki/Java%E2%80%90Driven%E2%80%90SlowTools)
 
 Java-driven SlowTools are individually registered items with Java configuration and optional additional arguments, such as SoundEvents.
 
