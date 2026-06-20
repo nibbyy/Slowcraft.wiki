@@ -12,24 +12,24 @@ Start with [Making SlowTools](Making-SlowTools) and choose whichever approach fi
 
 ### Modpack and datapack authors
 
-- [Data-Driven SlowTools](Data-Driven-SlowTools)
-- [Commands and Integrations](Commands-and-Integrations)
+- [Data-Driven SlowTools](https://github.com/nibbyy/Slowcraft/wiki/Data%E2%80%90Driven%E2%80%90SlowTools)
+- [Commands and Integrations](https://github.com/nibbyy/Slowcraft/wiki/Commands%E2%80%90and%E2%80%90Integrations)
 
 Data-driven SlowTools can be made entirely with JSON files. No Java or custom item registration is needed.
 
 ### Mod developers
 
-- [Java-Driven SlowTools](Java-Driven-SlowTools)
+- [Java-Driven SlowTools](https://github.com/nibbyy/Slowcraft/wiki/Java%E2%80%90Driven%E2%80%90SlowTools)
 
 Java-driven SlowTools are normal registered items. This gives you more control over their assets, sounds, and Java behavior.
 
 ### Recipes
 
-- [Damage Tool Shapeless Recipes](Damage-Tool-Shapeless-Recipes)
+- [Damage Tool Shapeless Recipes](https://github.com/nibbyy/Slowcraft/wiki/Damage%E2%80%90Tool%E2%80%90Shapeless%E2%80%90Recipes)
 
 ## Version history
 
-See [Old Versions](Old-Versions) for documentation covering older Slowcraft and Minecraft versions.
+See [Old Versions](https://github.com/nibbyy/Slowcraft/wiki/Old-Versions) for documentation covering older Slowcraft and Minecraft versions.
 
 ## Credits
 
