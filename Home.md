@@ -14,6 +14,7 @@ Start with [Making SlowTools](Making-SlowTools) and choose whichever approach fi
 
 - [Data-Driven SlowTools](https://github.com/nibbyy/Slowcraft/wiki/Data%E2%80%90Driven%E2%80%90SlowTools)
 - [Commands and Integrations](https://github.com/nibbyy/Slowcraft/wiki/Commands%E2%80%90and%E2%80%90Integrations)
+- [Example Datapack](https://github.com/nibbyy/Slowcraft/releases/tag/Datapack)
 
 Data-driven SlowTools can be made entirely with JSON files. No Java or custom item registration is needed.
 
