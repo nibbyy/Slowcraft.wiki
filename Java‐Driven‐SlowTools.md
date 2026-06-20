@@ -6,7 +6,8 @@ The `SlowTool` class extends Minecraft's `Item` class and receives its progressi
 
 ## Basic registration
 
-Register the item under your own mod's namespace:
+You'll need to register SlowTools in your ModItems.class, along with a custom register method.
+Register the item under your own mod's namespace, like below:
 
 ```java
 public static final SlowTool STRING_WEAVING = registerSlowTool(
