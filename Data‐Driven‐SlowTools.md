@@ -154,4 +154,4 @@ Restart the world or server after adding, removing, or modifying definitions. A 
 ## Other Pages
 
 - [Commands and Integrations](https://github.com/nibbyy/Slowcraft/wiki/Commands%E2%80%90and%E2%80%90Integrations)
-- [Damage Tool Shapeless Recipes](Damage-Tool-Shapeless-Recipes)
+- [Damage Tool Shapeless Recipes](https://github.com/nibbyy/Slowcraft/wiki/Damage%E2%80%90Tool%E2%80%90Shapeless%E2%80%90Recipes)
