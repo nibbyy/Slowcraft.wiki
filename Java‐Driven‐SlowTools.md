@@ -113,7 +113,7 @@ Add one with:
 .addToCreative()
 ```
 
-Omit this when your mod already adds the item to another creative tab.
+Omit this when your mod already adds the item to its own creative tab.
 
 ## JEI behavior
 
@@ -136,4 +136,4 @@ Because this is a normal registered item, your mod must also provide its normal 
 - Translation entry
 - Any custom sound definitions
 
-Do not manually place `minecraft:damage` or `minecraft:max_damage` components in the item's recipe. Slowcraft initializes its progress state from the registered SlowTool configuration.
+**Important:** Do not manually place `minecraft:damage` or `minecraft:max_damage` components in the item's recipe. Slowcraft initializes its progress state from the registered SlowTool configuration, making them unnecessary.
