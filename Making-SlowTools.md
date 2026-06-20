@@ -1,37 +1,39 @@
 # Making SlowTools
 
-Slowcraft supports two ways to create SlowTools, Data-driven and Java-driven:
+There are two ways to make a SlowTool: through a datapack or through Java.
+
+If you're putting together a modpack, the data-driven route is probably what you're looking for. If you're developing a mod and want more control, use the Java route.
 
 ## Data-driven SlowTools
 
 **Recommended for modpack and datapack authors.**
 
-Data-driven SlowTools are defined using JSON files in a datapack. They do not require Java or the registration of new Minecraft items.
+Data-driven SlowTools are made with JSON files in a datapack. You don't need to write Java or register a new Minecraft item.
 
-[Create a Data-Driven SlowTool →](https://github.com/nibbyy/Slowcraft/wiki/Data%E2%80%90Driven%E2%80%90SlowTools)
+[Create a Data-Driven SlowTool →](Data-Driven-SlowTools)
 
 ## Java-driven SlowTools
 
 **Intended for mod developers.**
 
-Java-driven SlowTools are dedicated registered items. They support additional arguments such as custom sounds, Java configuration, and ordinary item customization.
+Java-driven SlowTools are registered items created with Slowcraft's `SlowTool` class. They can use their own assets and sounds, and can be extended like other Minecraft items.
 
 [Create a Java-Driven SlowTool →](Java-Driven-SlowTools)
 
-## Additional tutorials
+## Other tutorials
 
 - [Damage Tool Shapeless Recipes](Damage-Tool-Shapeless-Recipes)
 - [Commands and Integrations](Commands-and-Integrations)
 
-## Which pathway should I use?
+## Which one should I use?
 
 | Requirement | Data-driven | Java-driven |
 | --- | :---: | :---: |
 | Works from a datapack | ✅ | ❌ |
-| Requires Java/programming | ❌ | ✅ |
+| Requires Java | ❌ | ✅ |
 | Supports custom outputs | ✅ | ✅ |
-| Supports custom use time/duration | ✅ | ✅ |
-| Supports custom item texture | Somewhat | ✅ - Through item assets |
+| Supports custom crafting time | ✅ | ✅ |
+| Supports a custom appearance | Through a display item | Through normal item assets |
 | Supports custom sounds | ❌ | ✅ |
 
-Unless you need custom Java behavior or sounds, the data-driven pathway is generally the easiest option.
+If you don't need custom Java behavior or sounds, start with a data-driven SlowTool. It's the simpler option and was designed with modpack authors in mind.
