@@ -20,54 +20,7 @@ SlowTools can now be defined under:
 data/<namespace>/slowcraft/slow_tool/<name>.json
 ```
 
-The definition ID comes from the namespace and file path. For example:
-
-```text
-data/example/slowcraft/slow_tool/string_weaving.json
-```
-
-creates the definition:
-
-```text
-example:string_weaving
-```
-
-Definitions can configure:
-
-- The item used as the SlowTool’s appearance
-- A custom name
-- Between one and four outputs
-- The time required to complete the tool
-- Whether the progressive-crafting overlay is visible
-- Whether the tool appears in Slowcraft’s Creative Mode tab
-
-Data-driven SlowTools are backed by the shared `slowcraft:slowtool` item and identified through Slowcraft’s item component. They do not require registering a new Minecraft item for every definition.
-
-### Item appearance
-
-Data-driven SlowTools use the definition’s `display` item as their base texture.
-
-By default, Slowcraft’s progressive-crafting texture is rendered over the display item. Authors can disable the overlay with:
-
-```json
-"show_overlay": false
-```
-
-This allows the display item to act as the complete texture.
-
-Custom names are read directly from the SlowTool definition, so recipes do not need to repeat a `minecraft:custom_name` component.
-
-### Progress and outputs
-
-Data-driven SlowTools use the same progressive-crafting behavior as Java-created SlowTools:
-
-- Hold right-click to work on the item
-- Progress is represented by the durability bar
-- Progress is saved when the player stops using the item
-- The configured outputs are given to the player upon completion
-- Remaining time is shown in the tooltip
-
-Newly created stacks are initialized automatically. This includes stacks obtained through crafting, the Creative inventory, JEI, commands, or inventory synchronization.
+Data-driven SlowTools are backed by the shared `slowcraft:slowtool` item and do not require registering a new Minecraft item.
 
 ### Creative Mode tab
 
@@ -85,8 +38,6 @@ Java-created SlowTools are not added automatically. Mod developers can opt into 
 .addToCreative()
 ```
 
-The tab icon uses Slowcraft’s progressive-crafting artwork.
-
 ### Commands
 
 Slowcraft now provides commands for inspecting and testing registered SlowTools.
@@ -101,9 +52,9 @@ Lists all loaded data-driven definitions and registered Java SlowTools.
 /slowcraft give <definition> [target]
 ```
 
-Creates a correctly initialized data-driven SlowTool. Definition IDs are suggested automatically while typing the command.
+Creates a data-driven SlowTool. Definition IDs are suggested automatically while typing the command.
 
-The regular `/give` command remains available for authors who prefer working directly with item components.
+The regular `/give` command remains available for authors who prefer working directly with item components:
 
 ```mcfunction
 /give @s slowcraft:slowtool[slowcraft:slow_tool='example:string_weaving']
@@ -119,25 +70,17 @@ JEI support has been expanded to understand data-driven SlowTools.
 - Pressing Show Uses on a SlowTool displays an information page
 - Java-created SlowTools remain supported
 - Java-created tools can still opt out with `.excludeFromJEI()`
-- `slowcraft:damage_tool_shapeless` recipes continue to appear in JEI’s Crafting category
+- `slowcraft:damage_tool_shapeless` recipes appear in JEI’s Crafting category
 
 ### Grindstone protection
 
-Grindstones now recognize both Java-created and data-driven SlowTools.
+Grindstones recognize both Java-created and data-driven SlowTools.
 
 This prevents a player from repairing away the progress represented by a SlowTool’s durability or unintentionally removing its data.
 
 ### Startup diagnostics
 
 Slowcraft now reports the number and IDs of loaded SlowTools when a server starts.
-
-Example:
-
-```text
-[Slowcraft] Loaded 2 data-driven SlowTool definition(s):
-slowcraft:coal_compressing
-slowcraft:string_weaving
-```
 
 Java-created SlowTools are reported separately. This makes misspelled paths, missing definitions, and pack-loading mistakes easier to diagnose.
 
@@ -164,24 +107,7 @@ isExcludeFromJEI()
 
 Expose integration settings for Creative Mode and recipe viewers.
 
-### Resources for datapack authors
-
-The 0.5 documentation includes:
-
-- A complete example datapack
-- A JSON Schema for SlowTool definitions
-- IntelliJ IDEA and Visual Studio Code schema setup instructions
-- Tutorials for creating, crafting, testing, and troubleshooting data-driven SlowTools
-
 See the [Slowcraft Wiki](https://github.com/nibbyy/Slowcraft/wiki) or download the [example datapack](https://github.com/nibbyy/Slowcraft/releases/tag/Datapack).
-
-### Updating to 0.5
-
-Existing Java-created SlowTools remain supported.
-
-A data-driven definition is not a newly registered Minecraft item. All data-driven tools use `slowcraft:slowtool`, with the definition ID stored in an item component.
-
-SlowTool definitions are loaded as part of the world’s datapack registries. Restart the world or server after adding or changing definitions; `/reload` alone is not sufficient.
 
 ---
 
