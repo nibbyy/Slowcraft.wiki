@@ -23,7 +23,7 @@ Place the definition at:
 data/<namespace>/slowcraft/slow_tool/<path>.json
 ```
 
-The namespace and filename become the definition's ID.
+The namespace and filename become the definition/item's ID.
 
 For example:
 
@@ -31,7 +31,7 @@ For example:
 data/examplemod/slowcraft/slow_tool/string_weaving.json
 ```
 
-creates:
+creates the definition/item ID:
 
 ```text
 examplemod:string_weaving
