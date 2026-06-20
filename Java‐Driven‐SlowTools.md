@@ -83,6 +83,7 @@ SlowTool.config()
     .itemOutput(Items.IRON_INGOT, 8)
     .itemOutput(Items.STICK, 2)
     .itemOutput(Items.DIAMOND)
+    .itemOutput(Items.STRING)
     .useTime(30)
 ```
 
