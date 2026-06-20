@@ -160,6 +160,10 @@ SlowTool definitions are loaded as part of the world's dynamic registry.
 
 After adding, removing, or changing one, restart the world or server. A normal `/reload` will not load a new definition.
 
+## Example Datapack
+
+An example Datapack, along with information for it, can be found [here](https://github.com/nibbyy/Slowcraft/releases/tag/Datapack).
+
 ## Next Step
 
 You're done! But Slowcraft includes a few commands which you may find useful:
