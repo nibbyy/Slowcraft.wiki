@@ -1,6 +1,6 @@
 # Commands and Integrations
 
-Slowcraft provides commands for inspecting and creating data-driven SlowTools.
+Slowcraft provides commands for inspecting and giving data-driven SlowTools.
 
 ## Listing SlowTools
 
@@ -29,9 +29,7 @@ Give one to another player:
 /slowcraft give examplemod:string_weaving PlayerName
 ```
 
-The definition argument provides registry-aware suggestions and validation.
-
-When no target is supplied, the command source must be a player. Commands issued through the server console must specify a target.
+The command provides suggestions and validation.
 
 ## Using vanilla `/give`
 
@@ -65,13 +63,12 @@ Java-driven SlowTools appear only when their configuration contains:
 
 ## JEI integration
 
-When JEI 29 is installed:
+When JEI is installed:
 
-- Data-driven definitions are registered as distinct ingredient subtypes
+- Adds a Progressive Crafting category which displays the SlowTool, outputs, and time it takes
+- Data-driven SlowTools are automatically registered (as distinct ingredient subtypes of slowtool)
 - Java-driven SlowTools appear unless configured with `.excludeFromJEI()`
-- The Progressive Crafting category displays the SlowTool, outputs, and duration
-- Up to four output stacks are displayed
-- Each visible SlowTool receives an Information page
+- SlowTools have an Information page
 - `damage_tool_shapeless` recipes appear in the crafting category
 
 ## Grindstone protection
