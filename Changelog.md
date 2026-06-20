@@ -4,7 +4,7 @@ This page covers Slowcraft’s major changes across each public release. Release
 
 ---
 
-## 0.5 — Data-Driven SlowTools
+## [0.5](https://modrinth.com/mod/slowcraft/version/0.5) — Data-Driven SlowTools
 
 **Minecraft 26.1.2 · Fabric**
 
