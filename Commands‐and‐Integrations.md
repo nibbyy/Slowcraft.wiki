@@ -1,6 +1,6 @@
 # Commands and Integrations
 
-Slowcraft provides commands for inspecting and giving data-driven SlowTools.
+Slowcraft includes a couple of commands for checking which SlowTools are loaded and giving yourself data-driven ones.
 
 ## Listing SlowTools
 
@@ -8,46 +8,46 @@ Slowcraft provides commands for inspecting and giving data-driven SlowTools.
 /slowcraft list
 ```
 
-This displays:
+This lists:
 
-1. Loaded data-driven definition IDs
-2. Registered Java-driven SlowTool item IDs
+1. Every loaded data-driven definition
+2. Every registered Java-driven SlowTool
 
-The command is read-only.
+The command only displays information and doesn't require operator permissions.
 
-## Giving data-driven SlowTools
-
-Give a definition to yourself:
+## Giving yourself a SlowTool
 
 ```text
 /slowcraft give examplemod:string_weaving
 ```
 
-Give one to another player:
+To give it to someone else:
 
 ```text
 /slowcraft give examplemod:string_weaving PlayerName
 ```
 
-The command provides suggestions and validation.
+The command suggests loaded definition IDs as you type and checks that the chosen definition exists.
+
+If you run the command from the server console, you'll need to specify a player.
 
 ## Using vanilla `/give`
 
-Data-driven SlowTools can also be created with Minecraft's ordinary `/give` command:
+You can also create a data-driven SlowTool with Minecraft's regular `/give` command:
 
 ```text
 /give @s slowcraft:slowtool[slowcraft:slow_tool='examplemod:string_weaving']
 ```
 
-Java-driven SlowTools use their registered item IDs:
+Java-driven SlowTools use their normal registered item IDs:
 
 ```text
 /give @s examplemod:string_weaving
 ```
 
-## Creative tab behavior
+## Creative tab
 
-Data-driven definitions appear automatically unless they contain:
+Data-driven SlowTools are added to Slowcraft's creative tab unless their definition contains:
 
 ```json
 {
@@ -55,7 +55,7 @@ Data-driven definitions appear automatically unless they contain:
 }
 ```
 
-Java-driven SlowTools appear only when their configuration contains:
+Java-driven SlowTools are only added when their configuration includes:
 
 ```java
 .addToCreative()
@@ -63,16 +63,17 @@ Java-driven SlowTools appear only when their configuration contains:
 
 ## JEI integration
 
-When JEI is installed:
+When JEI is installed, Slowcraft:
 
-- Adds a Progressive Crafting category which displays the SlowTool, outputs, and time it takes
-- Data-driven SlowTools are automatically registered (as distinct ingredient subtypes of slowtool)
-- Java-driven SlowTools appear unless configured with `.excludeFromJEI()`
-- SlowTools have an Information page
-- `damage_tool_shapeless` recipes appear in the crafting category
+- Adds a Progressive Crafting recipe category
+- Shows each SlowTool's outputs and crafting time
+- Adds loaded data-driven SlowTools automatically
+- Adds Java-driven SlowTools unless they use `.excludeFromJEI()`
+- Gives each visible SlowTool an Information page
+- Shows `damage_tool_shapeless` recipes in the crafting category
 
 ## Grindstone protection
 
-Slowcraft prevents Java-driven and data-driven SlowTools from being processed in a grindstone.
+SlowTools use their durability bars to store crafting progress, so letting a grindstone repair them would cause problems.
 
-This prevents the grindstone from repairing their progress bars or clearing components used to store SlowTool state.
+Slowcraft prevents both data-driven and Java-driven SlowTools from being placed in a grindstone.
