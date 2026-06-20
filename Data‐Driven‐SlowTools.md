@@ -160,7 +160,8 @@ SlowTool definitions are loaded as part of the world's dynamic registry.
 
 After adding, removing, or changing one, restart the world or server. A normal `/reload` will not load a new definition.
 
-## Other pages
+## Next Step
 
-- [Commands and Integrations](Commands-and-Integrations)
-- [Damage Tool Shapeless Recipes](Damage-Tool-Shapeless-Recipes)
+You're done! But Slowcraft includes a few commands which you may find useful:
+
+- [Commands and Integrations](https://github.com/nibbyy/Slowcraft/wiki/Commands%E2%80%90and%E2%80%90Integrations)
