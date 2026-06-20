@@ -1,26 +1,29 @@
 # Data-Driven SlowTools
 
-Data-driven SlowTools allow modpack and datapack authors to easily create progressive-crafting SlowTools without writing Java or registering new Minecraft items.
+Data-driven SlowTools let modpack and datapack authors add progressive crafting without writing Java or registering new Minecraft items.
 
-In order to create a new Data-Driven SlowTool, you must create a definition and a recipe for it, as explained below.
+You'll need two files:
 
-Every definition uses Slowcraft's shared template item:
+1. A **definition**, which tells Slowcraft how the tool looks and behaves.
+2. A **recipe**, which tells Minecraft how the player obtains it.
+
+All data-driven SlowTools use Slowcraft's shared template item:
 
 ```text
 slowcraft:slowtool
 ```
 
-A component on that item identifies which data-driven definition it uses.
+The definition attached to that item is what makes each SlowTool different.
 
-## Definition Location
+## Definition location
 
-Place definitions at:
+Place the definition at:
 
 ```text
 data/<namespace>/slowcraft/slow_tool/<path>.json
 ```
 
-The namespace and path become the definition/item's ID.
+The namespace and filename become the definition's ID.
 
 For example:
 
@@ -28,15 +31,15 @@ For example:
 data/examplemod/slowcraft/slow_tool/string_weaving.json
 ```
 
-would create the item definition/ID:
+creates:
 
 ```text
 examplemod:string_weaving
 ```
 
-## Example Definition
+You'll use this ID later when creating the recipe.
 
-The fields in this example are explained further below.
+## Example definition
 
 ```json
 {
@@ -58,29 +61,37 @@ The fields in this example are explained further below.
 }
 ```
 
-## Definition Fields
+## Definition fields
 
-| Field | Required | Default | Description |
+| Field | Required | Default | What it does |
 | --- | --- | --- | --- |
-| `display` | Yes | — | Item texture rendered as the SlowTool's base texture |
-| `outputs` | Yes | — | Between one and four output stacks |
-| `use_time` | Yes | — | Required use time in seconds; must be at least `1` |
-| `name` | No | `slowtool` | Item name from Minecraft text component (can be translatable) |
-| `exclude_from_creative` | No | `false` | Excludes the item from Slowcraft's creative tab |
-| `show_overlay` | No | `true` | Renders the progressive-crafting texture above the display item texture |
+| `display` | Yes | — | Chooses the item texture shown underneath the crafting overlay |
+| `outputs` | Yes | — | Sets the items given to the player when the craft finishes; one to four stacks are allowed |
+| `use_time` | Yes | — | Sets the crafting time in seconds; must be at least `1` |
+| `name` | No | `slowtool` | Sets the item's name using a Minecraft text component |
+| `exclude_from_creative` | No | `false` | Keeps the SlowTool out of Slowcraft's creative tab |
+| `show_overlay` | No | `true` | Controls whether Slowcraft's progressive-crafting overlay is shown |
 
-## Item Stack Values
+## Item stack values
 
-`display` and each entry in `outputs` accept an item ID:
+For a simple display item or output, you can use an item ID:
 
 ```json
 "minecraft:string"
 ```
 
-For `display`, this means the SlowTool will use `minecraft:string`'s item texture, overlaid with Slowcraft's progressive-crafting icon.
-Set `"show_overlay": false` to display only the item texture supplied by `display`, and exclude the progressive-crafting overlay.
+When used as `display`, the SlowTool will look like string with Slowcraft's progressive-crafting overlay drawn above it.
 
-For the `outputs`, you can use the object form to specify a count:
+If you only want the display item's texture, turn off the overlay:
+
+```json
+{
+  "display": "minecraft:string",
+  "show_overlay": false
+}
+```
+
+Outputs can also specify an amount:
 
 ```json
 {
@@ -89,7 +100,7 @@ For the `outputs`, you can use the object form to specify a count:
 }
 ```
 
-or further item components:
+Or include item components:
 
 ```json
 {
@@ -102,13 +113,11 @@ or further item components:
 }
 ```
 
-## Creating the item recipe
+## Creating the recipe
 
-The definition describes the SlowTool's behavior. A separate recipe creates the actual item.
+Now that the definition exists, you need a recipe that creates it.
 
-The recipe result must use `slowcraft:slowtool` and attach the definition through the `slowcraft:slow_tool` component.
-
-For example:
+The recipe result should be `slowcraft:slowtool`, with your definition ID placed in the `slowcraft:slow_tool` component:
 
 ```json
 {
@@ -129,13 +138,13 @@ For example:
 }
 ```
 
-This separation allows shaped, shapeless, and other component-capable recipe serializers to create the same SlowTool.
+The definition and recipe are separate so that the same SlowTool can be made by shaped, shapeless, or other component-compatible recipes.
 
-## Creative Tab Behavior
+## Creative tab
 
-Data-driven definitions appear in Slowcraft's creative tab automatically.
+Data-driven SlowTools are added to Slowcraft's creative tab automatically.
 
-To hide one, add:
+If you're adding the item to your own tab, or don't want it visible in Creative Mode, add:
 
 ```json
 {
@@ -143,15 +152,15 @@ To hide one, add:
 }
 ```
 
-This only affects the creative tab, in case you're using your own. Recipes and commands can still create the item.
+This only hides it from Slowcraft's tab. Recipes and commands will continue to work.
 
-## Reloading Definitions
+## Reloading definitions
 
-SlowTool definitions are dynamic-registry entries.
+SlowTool definitions are loaded as part of the world's dynamic registry.
 
-Restart the world or server after adding, removing, or modifying definitions. A normal `/reload` should not be expected to load new items.
+After adding, removing, or changing one, restart the world or server. A normal `/reload` will not load a new definition.
 
-## Other Pages
+## Other pages
 
-- [Commands and Integrations](https://github.com/nibbyy/Slowcraft/wiki/Commands%E2%80%90and%E2%80%90Integrations)
-- [Damage Tool Shapeless Recipes](https://github.com/nibbyy/Slowcraft/wiki/Damage%E2%80%90Tool%E2%80%90Shapeless%E2%80%90Recipes)
+- [Commands and Integrations](Commands-and-Integrations)
+- [Damage Tool Shapeless Recipes](Damage-Tool-Shapeless-Recipes)
