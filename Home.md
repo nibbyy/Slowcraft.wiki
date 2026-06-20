@@ -27,7 +27,7 @@ Java-driven SlowTools are individually registered items with Java configuration 
 
 ## Version history
 
-See [Versions](Versions) for older Slowcraft and Minecraft versions.
+See [Old Versions](Old Versions) for older Slowcraft and Minecraft versions.
 
 ## Credits
 
