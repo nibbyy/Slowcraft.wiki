@@ -4,12 +4,6 @@ Slowcraft also provides a simple custom recipe serializer, `slowcraft:damage_too
 
 Use `slowcraft:damage_tool_shapeless` when a recipe should use a tool without consuming it outright.
 
-Instead, the tool is returned with some extra damage:
-
-```text
-slowcraft:damage_tool_shapeless
-```
-
 The crafting grid should contain exactly two non-empty stacks:
 
 1. The ingredient being consumed
