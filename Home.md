@@ -11,7 +11,7 @@ Start with [Making SlowTools](Making-SlowTools) and choose the pathway appropria
 ### Modpack and datapack authors
 
 - [Data-Driven SlowTools](https://github.com/nibbyy/Slowcraft/wiki/Data%E2%80%90Driven%E2%80%90SlowTools)
-- [Commands and Integrations](Commands-and-Integrations)
+- [Commands and Integrations](https://github.com/nibbyy/Slowcraft/wiki/Commands%E2%80%90and%E2%80%90Integrations)
 
 Data-driven SlowTools require no Java or custom item registration.
 
