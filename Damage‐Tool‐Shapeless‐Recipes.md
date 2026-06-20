@@ -1,5 +1,7 @@
 # Damage Tool Shapeless Recipes
 
+Slowcraft also provides a simple custom recipe serializer, `slowcraft:damage_tool_shapeless`, which can allow for the creation of recipes which require a tool and an input item. The input item is consumed, and the tool is damaged by an amount (default 1).
+
 Use `slowcraft:damage_tool_shapeless` when a recipe should use a tool without consuming it outright.
 
 Instead, the tool is returned with some extra damage:
