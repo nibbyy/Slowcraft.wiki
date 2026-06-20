@@ -10,7 +10,7 @@ If you're putting together a modpack, the data-driven route is probably what you
 
 Data-driven SlowTools are made with JSON files in a datapack. You don't need to write Java or register a new Minecraft item.
 
-[Create a Data-Driven SlowTool →](Data-Driven-SlowTools)
+[Create a Data-Driven SlowTool →](https://github.com/nibbyy/Slowcraft/wiki/Data%E2%80%90Driven%E2%80%90SlowTools)
 
 ## Java-driven SlowTools
 
@@ -18,12 +18,12 @@ Data-driven SlowTools are made with JSON files in a datapack. You don't need to 
 
 Java-driven SlowTools are registered items created with Slowcraft's `SlowTool` class. They can use their own assets and sounds, and can be extended like other Minecraft items.
 
-[Create a Java-Driven SlowTool →](Java-Driven-SlowTools)
+[Create a Java-Driven SlowTool →](https://github.com/nibbyy/Slowcraft/wiki/Java%E2%80%90Driven%E2%80%90SlowTools)
 
 ## Other tutorials
 
-- [Damage Tool Shapeless Recipes](Damage-Tool-Shapeless-Recipes)
-- [Commands and Integrations](Commands-and-Integrations)
+- [Damage Tool Shapeless Recipes](https://github.com/nibbyy/Slowcraft/wiki/Damage%E2%80%90Tool%E2%80%90Shapeless%E2%80%90Recipes)
+- [Commands and Integrations](https://github.com/nibbyy/Slowcraft/wiki/Commands%E2%80%90and%E2%80%90Integrations)
 
 ## Which one should I use?
 
