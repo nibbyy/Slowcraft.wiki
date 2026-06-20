@@ -80,9 +80,9 @@ For a simple display item or output, you can use an item ID:
 "minecraft:string"
 ```
 
-When used as `display`, the SlowTool will look like string with Slowcraft's progressive-crafting overlay drawn above it.
+When used as `display`, the SlowTool will look like `minecraft:string` with Slowcraft's progressive-crafting overlay drawn above it.
 
-If you only want the display item's texture, turn off the overlay:
+If you only want the display item's texture, you can turn off the overlay:
 
 ```json
 {
