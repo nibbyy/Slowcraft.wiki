@@ -32,7 +32,7 @@ Java-driven SlowTools are normal registered items. This gives you more control o
 
 See [Changelog](https://github.com/nibbyy/Slowcraft/wiki/Changelog) for documentation on the mod's updates.
 
-See [Old Versions](https://github.com/nibbyy/Slowcraft/wiki/Old-Versions) for documentation covering older Slowcraft and Minecraft versions.
+See [Old Versions](https://github.com/nibbyy/Slowcraft/wiki/Old-Versions) for documentation covering creating SlowTools in older Slowcraft and Minecraft versions.
 
 ## Credits
 
