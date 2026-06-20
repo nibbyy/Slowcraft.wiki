@@ -46,7 +46,7 @@ private static SlowTool registerSlowTool(
 
 Replace `MOD_ID` with your mod's namespace.
 
-**Important:** External mods should not use `SlowItems.register`. That helper currently creates item keys in the `slowcraft` namespace. Use your own registry helper, as demonstrated above.
+**Important:** External mods should not use Slowcraft's `SlowItems.register` method. That helper creates item keys in the `slowcraft` namespace, not your mod's. Use your own registry helper, as demonstrated above.
 
 ## Configuration methods
 
