@@ -6,7 +6,7 @@ The `SlowTool` class extends Minecraft's `Item` class and receives its progressi
 
 ## Basic registration
 
-You'll need to register SlowTools in your ModItems.class, along with a custom register method.
+You'll need to register SlowTools in your `ModItems.class`, along with a custom register method.
 
 Register the item under your own mod's namespace, like below:
 
