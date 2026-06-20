@@ -28,12 +28,6 @@ Java-driven SlowTools are normal registered items. This gives you more control o
 
 - [Damage Tool Shapeless Recipes](https://github.com/nibbyy/Slowcraft/wiki/Damage%E2%80%90Tool%E2%80%90Shapeless%E2%80%90Recipes)
 
-## IDE Integration
-
-Slowcraft includes a JSON schema for auto-completion of SlowTool definition .json's (datapack/modpack authors).
-
-Information on it, and installation instructions, can be found [here](https://github.com/nibbyy/Slowcraft/releases/tag/JSON-Schema).
-
 ## Version history
 
 See [Changelog](https://github.com/nibbyy/Slowcraft/wiki/Changelog) for documentation on the mod's updates.
