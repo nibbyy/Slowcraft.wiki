@@ -63,6 +63,12 @@ Java-driven SlowTools are only added when their configuration includes:
 .addToCreative()
 ```
 
+## IDE Integration
+
+Slowcraft includes a JSON schema for auto-completion of SlowTool definition .json's (datapack/modpack authors).
+
+Information on it, and installation instructions, can be found [here](https://github.com/nibbyy/Slowcraft/releases/tag/JSON-Schema).
+
 ## JEI integration
 
 When JEI is installed, Slowcraft:
