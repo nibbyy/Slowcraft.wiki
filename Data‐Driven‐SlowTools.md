@@ -164,6 +164,12 @@ After adding, removing, or changing one, restart the world or server. A normal `
 
 An example Datapack, along with information for it, can be found [here](https://github.com/nibbyy/Slowcraft/releases/tag/Datapack).
 
+## IDE Integration
+
+Slowcraft includes a JSON schema for auto-completion of SlowTool definition .json's
+
+Information on it, and installation instructions, can be found [here](https://github.com/nibbyy/Slowcraft/releases/tag/JSON-Schema).
+
 ## Next Step
 
 You're done! But Slowcraft includes a few commands which you may find useful:
