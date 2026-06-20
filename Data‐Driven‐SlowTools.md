@@ -2,7 +2,7 @@
 
 Data-driven SlowTools allow modpack and datapack authors to easily create progressive-crafting SlowTools without writing Java or registering new Minecraft items.
 
-SlowTools can be made by creating a new definition, as explained below.
+In order to create a new Data-Driven SlowTool, you must create a definition and a recipe for it, as explained below.
 
 Every definition uses Slowcraft's shared template item:
 
