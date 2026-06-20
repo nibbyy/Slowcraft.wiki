@@ -93,8 +93,6 @@ You can use the object form to specify a count or further data components:
 }
 ```
 
-Minecraft's item-stack template format permits counts between `1` and `99`.
-
 ## Creating the item recipe
 
 The definition describes the SlowTool's behavior. A separate recipe creates the actual item.
