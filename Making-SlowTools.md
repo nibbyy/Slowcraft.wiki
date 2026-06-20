@@ -8,7 +8,7 @@ Slowcraft supports two ways to create SlowTools, Data-driven and Java-driven:
 
 Data-driven SlowTools are defined using JSON files in a datapack. They do not require Java or the registration of new Minecraft items.
 
-[Create a Data-Driven SlowTool →](Data-Driven-SlowTools)
+[Create a Data-Driven SlowTool →](https://github.com/nibbyy/Slowcraft/wiki/Data%E2%80%90Driven%E2%80%90SlowTools)
 
 ## Java-driven SlowTools
 
