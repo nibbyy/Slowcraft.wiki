@@ -18,10 +18,11 @@ Their positions do not matter.
 ```json
 {
   "type": "slowcraft:damage_tool_shapeless",
-  "input": "minecraft:string",
+  "input": "minecraft:white_wool",
   "tool": "minecraft:shears",
   "result": {
-    "id": "minecraft:white_wool"
+    "id": "minecraft:string",
+    "count": 2
   },
   "tool_damage": 1
 }
