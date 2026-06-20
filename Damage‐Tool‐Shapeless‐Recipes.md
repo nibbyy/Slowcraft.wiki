@@ -1,19 +1,23 @@
 # Damage Tool Shapeless Recipes
 
-Slowcraft provides a shapeless recipe serializer that consumes an input while returning a damaged tool.
+Use `slowcraft:damage_tool_shapeless` when a recipe should use a tool without consuming it outright.
+
+Instead, the tool is returned with some extra damage:
 
 ```text
 slowcraft:damage_tool_shapeless
 ```
 
-The crafting grid must contain exactly two non-empty stacks:
+The crafting grid should contain exactly two non-empty stacks:
 
-1. One matching `input`
-2. One matching `tool`
+1. The ingredient being consumed
+2. The tool being used
 
-Their positions do not matter.
+Because the recipe is shapeless, their positions don't matter.
 
 ## Example
+
+This recipe cuts white wool into two pieces of string and damages the shears by one point:
 
 ```json
 {
@@ -30,20 +34,20 @@ Their positions do not matter.
 
 ## Fields
 
-| Field | Required | Default | Description |
+| Field | Required | Default | What it does |
 | --- | --- | --- | --- |
 | `type` | Yes | — | Must be `slowcraft:damage_tool_shapeless` |
-| `input` | Yes | — | Ingredient consumed by the recipe |
-| `tool` | Yes | — | Ingredient returned after crafting |
-| `result` | Yes | — | Item stack produced by the recipe |
-| `tool_damage` | No | `1` | Damage added to the returned tool |
+| `input` | Yes | — | Chooses the ingredient that gets consumed |
+| `tool` | Yes | — | Chooses the tool that gets returned |
+| `result` | Yes | — | Sets the recipe output |
+| `tool_damage` | No | `1` | Sets how much damage is added to the tool |
 
-## Returned-tool behavior
+## What happens to the tool?
 
-- The tool is copied with a count of one.
-- Positive `tool_damage` values add damage to damageable tools.
-- If the resulting damage reaches the tool's maximum damage, the tool breaks and is not returned.
-- Zero or negative damage returns the tool unchanged.
-- Non-damageable items are returned unchanged.
+- One copy of the tool is returned.
+- A positive `tool_damage` value adds that much damage.
+- If the added damage would break the tool, it isn't returned.
+- A value of zero or less returns the tool unchanged.
+- Items that can't take damage are also returned unchanged.
 
-When JEI is installed, these recipes appear in JEI's normal crafting category.
+When JEI is installed, these recipes appear in its normal crafting category.
