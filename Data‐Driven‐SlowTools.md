@@ -69,8 +69,6 @@ The fields in this example are explained further below.
 | `exclude_from_creative` | No | `false` | Excludes the item from Slowcraft's creative tab |
 | `show_overlay` | No | `true` | Renders the progressive-crafting texture above the display item texture |
 
-Set `"show_overlay": false` to display only the item texture supplied by `display`.
-
 ## Item Stack Values
 
 `display` and each entry in `outputs` accept an item ID:
@@ -79,12 +77,23 @@ Set `"show_overlay": false` to display only the item texture supplied by `displa
 "minecraft:string"
 ```
 
-You can use the object form to specify a count or further data components:
+For `display`, this means the SlowTool will use `minecraft:string`'s item texture, overlaid with Slowcraft's progressive-crafting icon.
+Set `"show_overlay": false` to display only the item texture supplied by `display`, and exclude the progressive-crafting overlay.
+
+For the `outputs`, you can use the object form to specify a count:
 
 ```json
 {
   "id": "minecraft:stick",
-  "count": 2,
+  "count": 2
+}
+```
+
+or further item components:
+
+```json
+{
+  "id": "minecraft:stick",
   "components": {
     "minecraft:enchantable": {
       "value": 10
