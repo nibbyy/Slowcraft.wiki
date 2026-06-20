@@ -1,14 +1,12 @@
 # Java-Driven SlowTools
 
-Java-driven SlowTools are dedicated registered items intended for mod developers.
+Java-driven SlowTools are normal registered items built with Slowcraft's `SlowTool` class.
 
-The `SlowTool` class extends Minecraft's `Item` class and receives its progressive-crafting behavior from a `SlowToolConfig`.
+This route is intended for mod developers who want their own registered item, custom assets, custom sounds, or additional Java behavior.
 
-## Basic registration
+## Registering a SlowTool
 
-You'll need to register SlowTools in your `ModItems.class`, along with a custom register method.
-
-Register the item under your own mod's namespace, like below:
+Add the SlowTool to your `ModItems` class along with a registration helper.
 
 ```java
 public static final SlowTool STRING_WEAVING = registerSlowTool(
@@ -46,27 +44,27 @@ private static SlowTool registerSlowTool(
 
 Replace `MOD_ID` with your mod's namespace.
 
-**Important:** External mods should not use Slowcraft's `SlowItems.register` method. That helper creates item keys in the `slowcraft` namespace, not your mod's. Use your own registry helper, as demonstrated above.
+**Important:** Don't use Slowcraft's `SlowItems.register` method from another mod. It registers items in the `slowcraft` namespace rather than your own. Use a registration helper belonging to your mod, like the one above.
 
 ## Configuration methods
 
-| Method | Required | Description |
+| Method | Required | What it does |
 | --- | :---: | --- |
 | `.itemOutput(Item)` | Yes | Adds one output item |
-| `.itemOutput(Item, int)` | Yes | Adds an output with an explicit count |
-| `.useTime(int)` | Yes | Sets the duration in seconds |
-| `.usageSound(SoundEvent)` | No | Changes the periodic crafting sound |
-| `.finishSound(SoundEvent)` | No | Changes the completion sound |
-| `.excludeFromJEI()` | No | Excludes the item from JEI |
+| `.itemOutput(Item, int)` | Yes | Adds an output with a specific amount |
+| `.useTime(int)` | Yes | Sets the crafting time in seconds |
+| `.usageSound(SoundEvent)` | No | Changes the sound played while crafting |
+| `.finishSound(SoundEvent)` | No | Changes the sound played when crafting finishes |
+| `.excludeFromJEI()` | No | Hides the item from JEI |
 | `.addToCreative()` | No | Adds the item to Slowcraft's creative tab |
 
-A SlowTool requires:
+Every SlowTool needs:
 
 - At least one output
 - No more than four outputs
 - A use time greater than zero
 
-## Minimal configuration
+## A simple SlowTool
 
 ```java
 SlowTool.config()
@@ -74,9 +72,11 @@ SlowTool.config()
     .useTime(30)
 ```
 
-This creates a 30-second SlowTool that produces one iron ingot.
+This takes 30 seconds to complete and gives the player one iron ingot.
 
 ## Multiple outputs
+
+You can add up to four output stacks:
 
 ```java
 SlowTool.config()
@@ -85,6 +85,8 @@ SlowTool.config()
     .itemOutput(Items.DIAMOND)
     .useTime(30)
 ```
+
+If you leave out the amount, Slowcraft gives one of that item.
 
 ## Custom sounds
 
@@ -96,28 +98,28 @@ SlowTool.config()
     .finishSound(SoundEvents.FIRECHARGE_USE)
 ```
 
-The default sounds are:
+If you don't provide sounds, Slowcraft uses:
 
 | Event | Default |
 | --- | --- |
-| Usage | `SoundEvents.BRUSH_GENERIC` |
-| Completion | `SoundEvents.BUBBLE_POP` |
+| While crafting | `SoundEvents.BRUSH_GENERIC` |
+| When finished | `SoundEvents.BUBBLE_POP` |
 
-## Creative tab behavior
+## Creative tab
 
-Java-driven SlowTools are not added to Slowcraft's creative tab automatically.
+Java-driven SlowTools aren't added to Slowcraft's creative tab by default.
 
-Add one with:
+To add one:
 
 ```java
 .addToCreative()
 ```
 
-Omit this when your mod already adds the item to its own creative tab.
+You can leave this out if your mod already adds the item to another creative tab.
 
-## JEI behavior
+## JEI
 
-Java-driven SlowTools appear in JEI by default.
+Java-driven SlowTools appear in JEI automatically.
 
 To hide one:
 
@@ -125,15 +127,15 @@ To hide one:
 .excludeFromJEI()
 ```
 
-This has no effect when JEI is not installed.
+This setting does nothing if JEI isn't installed.
 
 ## Item assets
 
-Because this is a normal registered item, your mod must also provide its normal item resources:
+Since a Java-driven SlowTool is a normal registered item, it needs the same resources as any other item:
 
-- Item model or client item definition
-- Item texture
-- Translation entry
-- Any custom sound definitions
+- An item model or client item definition
+- A texture
+- A translation entry
+- Definitions for any custom sounds you use
 
-**Important:** Do not manually place `minecraft:damage` or `minecraft:max_damage` components in the item's recipe. Slowcraft initializes its progress state from the registered SlowTool configuration, making them unnecessary.
+**Important:** Don't add `minecraft:damage` or `minecraft:max_damage` to the recipe result. Slowcraft sets up the item's progress bar from its Java configuration.
