@@ -12,7 +12,7 @@ To add SlowTools to your datapack, place a .json at the following location:
 data/<namespace>/slowcraft/slow_tool/<path>.json
 ```
 
-This is referred to as your SlowTool item's `definition`.
+This is referred to as your SlowTool item's 'definition'.
 
 `<namespace>` and `<path>` are the definition's ID.
 
