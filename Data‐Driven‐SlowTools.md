@@ -70,9 +70,7 @@ For the `display` field, you can use an item ID:
 "minecraft:string"
 ```
 
-The SlowTool item texture will now look like `minecraft:string`, with Slowcraft's progressive-crafting overlay drawn on top of it.
-
-You can define items from installed mods as well.
+Your SlowTool will now look like `minecraft:string`, with Slowcraft's progressive-crafting overlay drawn on top of it. You can define items from installed mods as well.
 
 If you don't want the overlay, you can disable it:
 
