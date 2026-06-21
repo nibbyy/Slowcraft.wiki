@@ -29,10 +29,6 @@ Java-created SlowTools are not added automatically, but can be opted into it.
 Added `/slowcraft list` for listing all registered SlowTools
 Added `/slowcraft give` for easily giving Data-driven SlowTools
 
-### JEI integration
-
-JEI support has been expanded to include data-driven SlowTools
-
 See the [Slowcraft Wiki](https://github.com/nibbyy/Slowcraft/wiki)
 
 ---
