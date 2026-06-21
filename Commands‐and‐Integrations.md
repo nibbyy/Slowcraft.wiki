@@ -1,21 +1,16 @@
 # Commands and Integrations
 
-Slowcraft includes a couple of commands for checking which SlowTools are loaded and giving yourself data-driven ones.
+Slowcraft includes a few commands which you may find useful.
 
-## Listing SlowTools
+## `/slowcraft list`
 
-```text
-/slowcraft list
-```
+This command prints two lists, one lists all data-driven SlowTools and lists all java-driven ones.
 
-This lists:
-
-1. Every loaded data-driven definition
-2. Every registered Java-driven SlowTool
+**Note:** May be useful for data/modpack authors to find their data-driven SlowTool definition ID's.
 
 The command only displays information and doesn't require operator permissions.
 
-## Giving a Data-driven SlowTool
+## `/slowcraft give`: for Data-driven SlowTools
 
 ```text
 /slowcraft give examplemod:string_weaving
