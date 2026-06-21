@@ -82,7 +82,7 @@ It `Inject`s at the top of method `computeResult()` to check if the item being p
 
 If it is, the item (SlowTool) cannot be used in the Grindstone
 
-Here's the full .java:
+Here's the full .java (v0.5):
 
 ```java
 @Mixin(GrindstoneMenu.class)
