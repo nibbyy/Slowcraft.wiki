@@ -8,7 +8,7 @@ This page covers Slowcraft’s major changes across each public release. Release
 
 **Minecraft 26.1.2 · Fabric**
 
-Version 0.5 introduces data-driven SlowTools: complete progressive-crafting items that modpack authors can create with datapacks instead of Java.
+Version 0.5 introduces data-driven SlowTools for modpack/datapack authors!
 
 This is Slowcraft’s largest update so far.
 
