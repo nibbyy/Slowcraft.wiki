@@ -18,7 +18,7 @@ Data-driven SlowTools can be made entirely with JSON files. No Java is needed.
 
 - [Java-Driven SlowTools](https://github.com/nibbyy/Slowcraft/wiki/Java%E2%80%90Driven%E2%80%90SlowTools)
 
-Java-driven SlowTools are registered items. This gives you more control over their assets, sounds, and Java behavior.
+Java-driven SlowTools are registered items. This gives you more control over their assets, sounds, and behavior.
 
 ## Version history
 
