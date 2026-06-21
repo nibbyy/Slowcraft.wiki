@@ -13,7 +13,8 @@ data/<namespace>/slowcraft/slow_tool/<path>.json
 ```
 
 This is referred to as your SlowTool item's `definition`.
-`<namespace>` and `filename` are the definition's ID.
+
+`<namespace>` and `<path>` are the definition's ID.
 
 For example:
 
