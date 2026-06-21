@@ -169,6 +169,8 @@ Using a shaped recipe as an example:
 }
 ```
 
+The important bit is the last part. The `result` of the recipe is `slowcraft:slowtool`, and under `components` we add `slowcraft:slow_tool` pointing to your SlowTool's definition ID as `<namespace>:<path>`. In the example we've been using, that would be `examplemod:string_weaving`.
+
 ## Creative Tab
 
 Data-driven SlowTools are added to Slowcraft's creative tab automatically.
