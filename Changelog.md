@@ -14,94 +14,26 @@ This is Slowcraft’s largest update so far.
 
 ### Data-driven SlowTools
 
-SlowTools can now be defined under:
-
-```text
-data/<namespace>/slowcraft/slow_tool/<name>.json
-```
-
-Data-driven SlowTools are backed by the shared `slowcraft:slowtool` item and do not require registering a new Minecraft item.
+SlowTools can now be created with datapacks!
 
 ### Creative Mode tab
 
 Slowcraft now provides its own Creative Mode tab.
 
-Data-driven SlowTools are added automatically unless their definition contains:
+Data-driven SlowTools are added automatically.
 
-```json
-"exclude_from_creative": true
-```
-
-Java-created SlowTools are not added automatically. Mod developers can opt into the tab with:
-
-```java
-.addToCreative()
-```
+Java-created SlowTools are not added automatically, but can be opted into it.
 
 ### Commands
 
-Slowcraft now provides commands for inspecting and testing registered SlowTools.
-
-```mcfunction
-/slowcraft list
-```
-
-Lists all loaded data-driven definitions and registered Java SlowTools.
-
-```mcfunction
-/slowcraft give <definition> [target]
-```
-
-Creates a data-driven SlowTool. Definition IDs are suggested automatically while typing the command.
-
-The regular `/give` command remains available for authors who prefer working directly with item components:
-
-```mcfunction
-/give @s slowcraft:slowtool[slowcraft:slow_tool='example:string_weaving']
-```
+Added `/slowcraft list` for listing all registered SlowTools
+Added `/slowcraft give` for easily giving Data-driven SlowTools
 
 ### JEI integration
 
-JEI support has been expanded to understand data-driven SlowTools.
+JEI support has been expanded to include data-driven SlowTools
 
-- Every data-driven SlowTool appears as its own component-based subtype
-- Data-driven tools appear in the Progressive Crafting category
-- JEI displays their outputs and completion time
-- Pressing Show Uses on a SlowTool displays an information page
-- Java-created SlowTools remain supported
-- Java-created tools can still opt out with `.excludeFromJEI()`
-- `slowcraft:damage_tool_shapeless` recipes appear in JEI’s Crafting category
-
-### Startup diagnostics
-
-Slowcraft now reports the number and IDs of loaded SlowTools when a server starts.
-
-Java-created SlowTools are reported separately. This makes misspelled paths, missing definitions, and pack-loading mistakes easier to diagnose.
-
-### Java API additions
-
- Version 0.5 adds several helpers for Java-created SlowTool integrations and Creative Mode support:
-
-```java
-.addToCreative()
-```
-
-Opts a Java-created SlowTool into Slowcraft’s Creative Mode tab.
-
-```java
-getOutputStacks()
-```
-
-Returns the tool’s configured outputs.
-
-```java
-shouldAddToCreative()
-isExcludeFromJEI()
-```
-
-Expose integration settings for Creative Mode and recipe viewers.
-
-See the [Slowcraft Wiki](https://github.com/nibbyy/Slowcraft/wiki) or download the [example datapack](https://github.com/nibbyy/Slowcraft/releases/tag/Datapack).
+See the [Slowcraft Wiki](https://github.com/nibbyy/Slowcraft/wiki)
 
 ---
 
