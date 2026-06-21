@@ -2,7 +2,7 @@
 
 Slowcraft includes a few commands which you may find useful.
 
-## `/slowcraft list`
+### `/slowcraft list`
 
 This command prints two lists, one lists all data-driven SlowTools and lists all java-driven ones.
 
@@ -10,7 +10,7 @@ This command prints two lists, one lists all data-driven SlowTools and lists all
 
 The command only displays information and doesn't require operator permissions.
 
-## `/slowcraft give`: for Data-driven SlowTools
+### `/slowcraft give`: for Data-driven SlowTools
 
 ```text
 /slowcraft give examplemod:string_weaving
