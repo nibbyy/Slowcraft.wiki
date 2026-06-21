@@ -64,7 +64,7 @@ You'll use this ID later when creating a recipe for your SlowTool.
 
 ### `display`
 
-For the `display` field, you can use an item ID:
+For the `display` field, use an item ID:
 
 ```json
 "minecraft:string"
