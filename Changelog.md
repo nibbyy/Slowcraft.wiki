@@ -29,8 +29,6 @@ Java-created SlowTools are not added automatically, but can be opted into it.
 - Added `/slowcraft list` for listing all registered SlowTools
 - Added `/slowcraft give` for easily giving Data-driven SlowTools
 
-See the [Slowcraft Wiki](https://github.com/nibbyy/Slowcraft/wiki)
-
 ---
 
 ## [0.4.5](https://modrinth.com/mod/slowcraft/version/XBmlWTlX) — JEI crafting recipe support
