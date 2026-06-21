@@ -67,7 +67,6 @@ When JEI is installed, Slowcraft:
 - Adds loaded data-driven SlowTools automatically
 - Adds Java-driven SlowTools unless they use `.excludeFromJEI()`
 - Gives each visible SlowTool an Information page
-- Shows `damage_tool_shapeless` recipes in the crafting category
 
 ## Grindstone Mixin
 
@@ -78,11 +77,9 @@ SlowTools use their durability bars to store crafting progress, so letting a gri
 
 `GrindstoneMenuMixin.java` is a Mixin for the vanilla `GrindstoneMenu.class`
 
-It `Inject`s at the top of method `computeResult()` to check if the item being placed in the Grindstone is a SlowTool
+It `Inject`s at the top of method `computeResult()` to check if the input(s) are SlowTools. If they are, the item (SlowTool) cannot be used in the Grindstone, effectively disabling using them.
 
-If it is, the item (SlowTool) cannot be used in the Grindstone
-
-Here's the full .java (v0.5):
+Here's the full Mixin .java (v0.5):
 
 ```java
 @Mixin(GrindstoneMenu.class)
