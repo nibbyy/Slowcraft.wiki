@@ -69,8 +69,13 @@ When JEI is installed, Slowcraft:
 - Gives each visible SlowTool an Information page
 - Shows `damage_tool_shapeless` recipes in the crafting category
 
-## Grindstone protection
+## Grindstone Mixin
 
-SlowTools use their durability bars to store crafting progress, so letting a grindstone repair them would cause problems.
+SlowTools use their durability bars to store crafting progress, so letting a grindstone repair them would cause problems. Slowcraft prevents both data-driven and Java-driven SlowTools from being placed in a grindstone with a simple Mixin.
 
-Slowcraft prevents both data-driven and Java-driven SlowTools from being placed in a grindstone.
+<details>
+<summary>Mixin Technical Information</summary>
+
+
+
+</details>
