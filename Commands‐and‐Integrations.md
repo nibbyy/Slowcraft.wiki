@@ -78,9 +78,11 @@ SlowTools use their durability bars to store crafting progress, so letting a gri
 
 `GrindstoneMenuMixin.java` is a Mixin for the vanilla `GrindstoneMenu.class`
 
-It `Inject`s at the top of method `computeResult()`, and calls the `isSlowTool()` method to check if the item being placed in the Grindstone is a SlowTool
+It `Inject`s at the top of method `computeResult()` to check if the item being placed in the Grindstone is a SlowTool
 
 If it is, the item (SlowTool) cannot be used in the Grindstone
+
+Here's the full .java:
 
 ```java
 @Mixin(GrindstoneMenu.class)
