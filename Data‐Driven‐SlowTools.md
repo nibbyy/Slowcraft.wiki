@@ -62,13 +62,15 @@ You'll use this ID later when creating a recipe for your SlowTool.
 | `exclude_from_creative` | No | `false` | Removes the SlowTool from Slowcraft's creative tab |
 | `show_overlay` | No | `true` | When false, the overlay is not placed over top of the item's texture |
 
+### `display`
+
 For a the `display` field, you can use an item ID:
 
 ```json
 "minecraft:string"
 ```
 
-The SlowTool will now look like `minecraft:string`, with Slowcraft's progressive-crafting overlay drawn on top of it.
+The SlowTool item texture will now look like `minecraft:string`, with Slowcraft's progressive-crafting overlay drawn on top of it.
 
 If you only want the `display` to be the item's texture, you can turn off the overlay:
 
