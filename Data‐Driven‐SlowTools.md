@@ -29,6 +29,8 @@ examplemod:string_weaving
 
 You'll use this ID later when creating a recipe for your SlowTool.
 
+**Note:** You can also view all of your registered SlowTool definition ID's with `/slowcraft list`
+
 ## Example Definition
 
 ```json
