@@ -20,7 +20,7 @@ For example:
 data/examplemod/slowcraft/slow_tool/string_weaving.json
 ```
 
-Would create the definition ID:
+Would create a SlowTool item with the definition ID:
 
 ```text
 examplemod:string_weaving
