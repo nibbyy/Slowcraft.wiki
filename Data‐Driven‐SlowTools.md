@@ -125,7 +125,7 @@ You may have up to four `outputs`:
 }
 ```
 
-They may also include item components:
+They may also include components:
 
 ```json
 {
