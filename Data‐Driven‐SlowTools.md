@@ -64,7 +64,7 @@ You'll use this ID later when creating a recipe for your SlowTool.
 
 ### `display`
 
-For a the `display` field, you can use an item ID:
+For the `display` field, you can use an item ID:
 
 ```json
 "minecraft:string"
@@ -72,7 +72,9 @@ For a the `display` field, you can use an item ID:
 
 The SlowTool item texture will now look like `minecraft:string`, with Slowcraft's progressive-crafting overlay drawn on top of it.
 
-If you only want the `display` to be the item's texture, you can turn off the overlay:
+You can define items from installed mods as well.
+
+If you don't want the overlay, you can disable it:
 
 ```json
 {
@@ -81,7 +83,9 @@ If you only want the `display` to be the item's texture, you can turn off the ov
 }
 ```
 
-`outputs` is an array `[]`, and are also defined as item IDs:
+### `outputs`
+
+`outputs` is an array `[]`, and are defined as item IDs:
 
 ```json
 {
