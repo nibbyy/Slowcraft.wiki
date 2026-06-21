@@ -12,6 +12,8 @@ The command only displays information and doesn't require operator permissions.
 
 ### `/slowcraft give` - for Data-driven SlowTools
 
+To simplify giving yourself a data-driven SlowTool, you can use `/slowcraft give` to give yourself one, like below:
+
 ```text
 /slowcraft give examplemod:string_weaving
 ```
@@ -22,24 +24,16 @@ To give it to someone else:
 /slowcraft give examplemod:string_weaving PlayerName
 ```
 
-The command suggests loaded definition IDs as you type and checks that the chosen definition exists.
+The command suggests loaded definition IDs as you type.
 
-If you run the command from the server console, you'll need to specify a player.
+**Note:** Data-driven SlowTools can also be found in the Slowcraft Creative tab, unless excluded.
 
-### Using Vanilla `/give`
+### Using `/give`
 
-You can also create a data-driven SlowTool with Minecraft's regular `/give` command:
+You can also create data-driven SlowTools with the regular `/give` command:
 
 ```text
 /give @s slowcraft:slowtool[slowcraft:slow_tool='examplemod:string_weaving']
-```
-
-## Giving Java-driven SlowTools
-
-Java-driven SlowTools use their normal registered item IDs:
-
-```text
-/give @s examplemod:string_weaving
 ```
 
 ## Creative tab
@@ -52,7 +46,7 @@ Data-driven SlowTools are added to Slowcraft's creative tab unless their definit
 }
 ```
 
-Java-driven SlowTools are only added when their configuration includes:
+Java-driven SlowTools are only added to Slowcraft's Creative tab when their config includes:
 
 ```java
 .addToCreative()
