@@ -4,7 +4,7 @@ Java-driven SlowTools are normal registered items extended with Slowcraft's `Slo
 
 ## Installing Slowcraft
 
-I don't have a dedicated maven for this project; you'll first have to [add Modrinth Maven ->](https://support.modrinth.com/en/articles/8801191-modrinth-maven) to your project.
+There isn't a dedicated maven for this project; you'll first have to [add Modrinth Maven ->](https://support.modrinth.com/en/articles/8801191-modrinth-maven) to your project.
 
 Then, add Slowcraft to your `dependencies` field:
 ```json
