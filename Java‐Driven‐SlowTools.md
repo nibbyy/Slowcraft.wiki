@@ -27,7 +27,7 @@ private static SlowTool registerSlowTool(String path, SlowTool.SlowToolConfig co
 }
 ```
 
-Just like in Fabric, replace `ExampleMod.MOD_ID` with your mod's namespace.
+**Note:** Just like in Fabric, replace `ExampleMod.MOD_ID` with your mod's namespace.
 
 Now we can register new SlowTools with the method, similarly to registering a new Item:
 
