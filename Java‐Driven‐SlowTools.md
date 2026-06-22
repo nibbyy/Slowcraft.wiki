@@ -46,8 +46,7 @@ public static final SlowTool STRING_WEAVING = registerSlowTool(
 
 | Field | Required | Description |
 | --- | :---: | --- |
-| `.itemOutput(Item)` | Yes | Adds an output item |
-| `.itemOutput(Item, int)` | Yes | Adds an output with a specific amount |
+| `.itemOutput(Item, int)` | Yes | Adds an output item |
 | `.useTime(int)` | Yes | Sets the crafting time in seconds |
 | `.usageSound(SoundEvent)` | No | Changes the sound played while crafting |
 | `.finishSound(SoundEvent)` | No | Changes the sound played when crafting finishes |
