@@ -1,33 +1,16 @@
-**Note:** This page is being reworked.
-
 # Java-Driven SlowTools
 
-Java-driven SlowTools are normal registered items built with Slowcraft's `SlowTool` class.
-
-This route is intended for mod developers who want their own registered item, custom assets, custom sounds, or additional Java behavior.
+Java-driven SlowTools are normal registered items extended with Slowcraft's `SlowTool` class.
 
 ## Registering a SlowTool
 
-Add the SlowTool to your `ModItems` class along with a registration helper.
+Similarly to [registering an item in Fabric](https://docs.fabricmc.net/develop/items/first-item), we'll need to create a registration helper method to register our SlowTools.
+
+Add this helper method to your `ModItems` class (in Fabric's example):
 
 ```java
-public static final SlowTool STRING_WEAVING = registerSlowTool(
-    "string_weaving",
-    SlowTool.config()
-        .itemOutput(Items.WHITE_WOOL)
-        .itemOutput(Items.STICK, 2)
-        .useTime(30)
-        .addToCreative()
-);
-
-private static SlowTool registerSlowTool(
-        String path,
-        SlowTool.SlowToolConfig config
-) {
-    ResourceKey<Item> key = ResourceKey.create(
-        Registries.ITEM,
-        Identifier.fromNamespaceAndPath(MOD_ID, path)
-    );
+private static SlowTool registerSlowTool(String path, SlowTool.SlowToolConfig config) {
+    ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ExampleMod.MOD_ID, path));
 
     SlowTool item = new SlowTool(
         config,
@@ -44,15 +27,28 @@ private static SlowTool registerSlowTool(
 }
 ```
 
-Replace `MOD_ID` with your mod's namespace.
+Just like in Fabric, replace `ExampleMod.MOD_ID` with your mod's namespace.
 
-**Important:** Don't use Slowcraft's `SlowItems.register` method from another mod. It registers items in the `slowcraft` namespace rather than your own. Use a registration helper belonging to your mod, like the one above.
+Now we can register new SlowTools with the method, similarly to registering a new Item:
 
-## Configuration methods
+```java
+public static final SlowTool STRING_WEAVING = registerSlowTool(
+    "string_weaving",
+    SlowTool.config()
+        .itemOutput(Items.WHITE_WOOL)
+        .itemOutput(Items.STICK, 2)
+        .useTime(30)
+        .addToCreative()
+);
+```
 
-| Method | Required | What it does |
+Feed the SlowTool the configuration `SlowTool.config()`, along with any fields you'd like to add to the item. These fields, and examples, are explained below.
+
+## Configuration Fields
+
+| Field | Required | Description |
 | --- | :---: | --- |
-| `.itemOutput(Item)` | Yes | Adds one output item |
+| `.itemOutput(Item)` | Yes | Adds an output item |
 | `.itemOutput(Item, int)` | Yes | Adds an output with a specific amount |
 | `.useTime(int)` | Yes | Sets the crafting time in seconds |
 | `.usageSound(SoundEvent)` | No | Changes the sound played while crafting |
@@ -60,39 +56,58 @@ Replace `MOD_ID` with your mod's namespace.
 | `.excludeFromJEI()` | No | Hides the item from JEI |
 | `.addToCreative()` | No | Adds the item to Slowcraft's creative tab |
 
-Every SlowTool needs:
+### `.itemOutput(Item)`
 
-- At least one output
-- No more than four outputs
-- A use time greater than zero
+`itemOutput` accepts an Item and turns it into an ItemStack to be given to the player.
 
-## A simple SlowTool
-
+Example:
 ```java
 SlowTool.config()
     .itemOutput(Items.IRON_INGOT)
     .useTime(30)
 ```
+This example gives the player 1 Iron Ingot
 
-This takes 30 seconds to complete and gives the player one iron ingot.
+This field accepts any Item, and can also be fed an additional parameter (int) for the amount of the Item to give the player. When only supplying an Item, Slowcraft defaults to giving one of that item.
 
-## Multiple outputs
-
-You can add up to four output stacks:
-
+Example:
 ```java
 SlowTool.config()
     .itemOutput(Items.IRON_INGOT, 8)
-    .itemOutput(Items.STICK, 2)
-    .itemOutput(Items.DIAMOND)
-    .itemOutput(Items.STRING)
     .useTime(30)
 ```
+This example gives the player 8 Iron Ingots
 
-If you leave out the amount, Slowcraft gives one of that item.
+You can supply up to 4 `.itemOutput()` fields, and must supply at least one. Providing more than 4 throws an illegal exception.
 
-## Custom sounds
+Example:
+```java
+SlowTool.config()
+    .itemOutput(Items.IRON_INGOT, 4)
+    .itemOutput(Items.STICK, 2)
+    .itemOutput(Items.DIAMOND)
+    .itemOutput(Items.DIRT, 64)
+    .useTime(30)
+```
+This example gives the player 4 Iron Ingots, 2 Sticks, a Diamond and 64 Dirt.
 
+###`.useTime(int)`
+
+`useTime` is a number (int), and is the amount of seconds it takes for a SlowTool to be finished. SlowTools progress every 4 server ticks, about 5 times per second - this means it technically has a lower limit than a standard `int` (around 500 million), but it also means the SlowTool's progress ticks more than just every second, despite this field using seconds.
+
+Example:
+```java
+SlowTool.config()
+    .itemOutput(Items.IRON_INGOT, 8)
+    .useTime(30)
+```
+This example would take the player 30 seconds to complete.
+
+### `.usageSound(SoundEvent)` & `.finishSound(SoundEvent)`
+
+These fields tells the tool which SoundEvent to play occasionally while crafting and when finished crafting, respectively.
+
+Example:
 ```java
 SlowTool.config()
     .itemOutput(Items.WHITE_WOOL)
@@ -102,11 +117,10 @@ SlowTool.config()
 ```
 
 If you don't provide sounds, Slowcraft uses:
-
-| Event | Default |
+| Field | Default |
 | --- | --- |
-| While crafting | `SoundEvents.BRUSH_GENERIC` |
-| When finished | `SoundEvents.BUBBLE_POP` |
+| `.usageSound` | `SoundEvents.BRUSH_GENERIC` |
+| `.finishSound` | `SoundEvents.BUBBLE_POP` |
 
 ## Creative tab
 
