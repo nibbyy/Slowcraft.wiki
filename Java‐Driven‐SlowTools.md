@@ -1,6 +1,6 @@
 # Java-Driven SlowTools
 
-Java-driven SlowTools are normal registered items extended with Slowcraft's `SlowTool` class.
+Java-driven SlowTools are normal registered items extended with Slowcraft's `SlowTool` class. They're created and registered in a similar manner to Items in Fabric.
 
 ## Installing Slowcraft
 
