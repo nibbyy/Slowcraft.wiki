@@ -90,7 +90,7 @@ SlowTool.config()
 ```
 This example gives the player 4 Iron Ingots, 2 Sticks, a Diamond and 64 Dirt.
 
-###`.useTime(int)`
+### `.useTime(int)`
 
 `useTime` is a number (int), and is the amount of seconds it takes for a SlowTool to be finished. SlowTools progress every 4 server ticks, about 5 times per second - this means it technically has a lower limit than a standard `int` (around 500 million), but it also means the SlowTool's progress ticks more than just every second, despite this field using seconds.
 
