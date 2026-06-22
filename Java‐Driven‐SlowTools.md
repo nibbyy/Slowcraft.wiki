@@ -7,7 +7,6 @@ Java-driven SlowTools are normal registered items extended with Slowcraft's `Slo
 Similarly to [registering an item in Fabric](https://docs.fabricmc.net/develop/items/first-item), we'll need to create a registration helper method to register our SlowTools.
 
 Add this helper method to your `ModItems` class (in Fabric's example):
-
 ```java
 private static SlowTool registerSlowTool(String path, SlowTool.SlowToolConfig config) {
     ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ExampleMod.MOD_ID, path));
@@ -29,8 +28,9 @@ private static SlowTool registerSlowTool(String path, SlowTool.SlowToolConfig co
 
 **Note:** Just like in Fabric, replace `ExampleMod.MOD_ID` with your mod's namespace.
 
-Now we can register new SlowTools with the method, similarly to registering a new Item:
+Now we can register new SlowTools with the method, similarly to registering a new Item. Feed the SlowTool the configuration `SlowTool.config()`, along with any fields you'd like to add to the item. Explanations and examples of these fields are explained below.
 
+Basic Example:
 ```java
 public static final SlowTool STRING_WEAVING = registerSlowTool(
     "string_weaving",
@@ -41,8 +41,6 @@ public static final SlowTool STRING_WEAVING = registerSlowTool(
         .addToCreative()
 );
 ```
-
-Feed the SlowTool the configuration `SlowTool.config()`, along with any fields you'd like to add to the item. These fields, and examples, are explained below.
 
 ## Configuration Fields
 
