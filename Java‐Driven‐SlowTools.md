@@ -9,10 +9,10 @@ I don't have a dedicated maven for this project; you'll first have to [add Modri
 Then, add Slowcraft to your `dependencies` field:
 ```json
 dependencies {
-  implementation "maven.modrinth:slowcraft:<Version ID>"
+	implementation "maven.modrinth:slowcraft:<Version ID>"
 }
 ```
-`<Version ID>` can be found on your [versions](https://modrinth.com/mod/slowcraft/versions) download page. Click on the version you're using and check its `metadata`.
+`<Version ID>` can be found on the [versions](https://modrinth.com/mod/slowcraft/versions) download page. Click on the version you're using and check its `metadata` to find it.
 
 ## Registering a SlowTool
 
@@ -40,7 +40,7 @@ private static SlowTool registerSlowTool(String path, SlowTool.SlowToolConfig co
 
 **Note:** Just like in Fabric, replace `ExampleMod.MOD_ID` with your mod's namespace.
 
-Now we can register new SlowTools with the method, similarly to registering a new Item. Feed the SlowTool the configuration `SlowTool.config()`, along with any fields you'd like to add to the item. Explanations and examples of these fields are explained below.
+Now we can register new SlowTools with the helper method, similarly to registering a new Item. Feed the SlowTool the configuration `SlowTool.config()`, along with any fields you'd like to add to the item. Explanations and examples of these fields are explained below.
 
 Basic Example:
 ```java
@@ -131,37 +131,36 @@ If you don't provide sounds, Slowcraft uses:
 | `.usageSound` | `SoundEvents.BRUSH_GENERIC` |
 | `.finishSound` | `SoundEvents.BUBBLE_POP` |
 
-## Creative tab
+### `.addToCreative()`
 
-Java-driven SlowTools aren't added to Slowcraft's creative tab by default.
+Java-driven SlowTools aren't added to Slowcraft's creative tab by default. To add one to it, you can add this field to the SlowTool's config.
 
-To add one:
-
+Example:
 ```java
-.addToCreative()
+SlowTool.config()
+    .itemOutput(Items.IRON_INGOT)
+    .useTime(30)
+    .addToCreative()
 ```
 
-You can leave this out if your mod already adds the item to another creative tab.
+You can leave this out if your mod already adds the item to its own creative tab. This is mostly for people who don't have a creative tab in their mod, or want to separate SlowTools into Slowcraft's creative tab.
 
-## JEI
+### `.excludeFromJEI()`
 
-Java-driven SlowTools appear in JEI automatically.
+Slowcrafts add a JEI recipe category for displaying the outputs and time it takes to complete the craft. SlowTools can be excluded from this by feeding this field into its config.
 
-To hide one:
-
+Example:
 ```java
-.excludeFromJEI()
+SlowTool.config()
+    .itemOutput(Items.IRON_INGOT)
+    .useTime(30)
+    .excludeFromJEI()
 ```
 
 This setting does nothing if JEI isn't installed.
 
 ## Item assets
 
-Since a Java-driven SlowTool is a normal registered item, it needs the same resources as any other item:
+Since a Java-driven SlowTool is a normal registered item, it needs the [same resources as a regular item.](https://docs.fabricmc.net/develop/items/first-item#adding-a-client-item-texture-and-model)
 
-- An item model or client item definition
-- A texture
-- A translation entry
-- Definitions for any custom sounds you use
-
-**Important:** Don't add `minecraft:damage` or `minecraft:max_damage` to the recipe result. Slowcraft sets up the item's progress bar from its Java configuration.
+**Important:** Don't add `minecraft:damage` or `minecraft:max_damage` to recipe results of SlowTools. Slowcraft sets up the item's progress bar from its Java configuration.
