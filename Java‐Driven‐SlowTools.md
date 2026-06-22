@@ -2,6 +2,8 @@
 
 Java-driven SlowTools are normal registered items extended with Slowcraft's `SlowTool` class.
 
+## Installing Slowcraft
+
 ## Registering a SlowTool
 
 Similarly to [registering an item in Fabric](https://docs.fabricmc.net/develop/items/first-item), we'll need to create a registration helper method to register our SlowTools.
