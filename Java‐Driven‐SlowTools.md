@@ -9,7 +9,7 @@ I don't have a dedicated maven for this project; you'll first have to [add Modri
 Then, add Slowcraft to your `dependencies` field:
 ```json
 dependencies {
-	implementation "maven.modrinth:slowcraft:<Version ID>"
+  implementation "maven.modrinth:slowcraft:<Version ID>"
 }
 ```
 `<Version ID>` can be found on your [versions](https://modrinth.com/mod/slowcraft/versions) download page. Click on the version you're using and check its `metadata`.
