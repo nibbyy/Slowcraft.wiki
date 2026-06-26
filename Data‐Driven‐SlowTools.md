@@ -1,5 +1,7 @@
 # Creating Data-Driven SlowTools
 
+**Note:** The 'display' field is being reworked to be optional, so data-driven SlowTools can have a custom item texture like other datapack-registered items.
+
 Make sure your project has [Slowcraft](https://modrinth.com/mod/slowcraft) installed!
 
 This page will walk modpack and datapack authors through adding progressive crafting SlowTools to their datapack.
