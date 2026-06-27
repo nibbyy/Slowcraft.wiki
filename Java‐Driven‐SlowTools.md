@@ -66,14 +66,28 @@ For example:
 
 ```java
 private static SlowTool registerSlowTool(String path, SlowTool.SlowToolConfig config) {
-    return SlowItems.registerSlowTool(
-        Identifier.fromNamespaceAndPath(ExampleMod.MOD_ID, path),
-        config
+    ResourceKey<Item> key = ResourceKey.create(
+        Registries.ITEM,
+        Identifier.fromNamespaceAndPath(ExampleMod.MOD_ID, path)
+    );
+
+    // You can place additional item properties here
+    SlowTool item = new SlowTool(
+        config,
+        new Item.Properties()
+            .stacksTo(1)
+            .setId(key)
+    );
+
+    return Registry.register(
+        BuiltInRegistries.ITEM,
+        key,
+        item
     );
 }
 ```
 
-Then your registrations can be a little smaller:
+Then your registrations can be:
 
 ```java
 public static final SlowTool STRING_WEAVING = registerSlowTool(
