@@ -288,24 +288,24 @@ If you want the SlowTool to have its own texture, leave `display` out.
 
 When `display` is omitted, Slowcraft looks for an item model using the SlowTool's definition ID.
 
-For String Weaving, the definition file is:
+Using our String Weaving example, its definition file is at:
 ```text
 data/slowcraft_examples/slowcraft/slow_tool/string_weaving.json
 ```
 
-So the definition ID is:
+So its definition ID is:
 ```text
 slowcraft_examples:string_weaving
 ```
 
-So the matching item/model/texture files would be something like:
+So the matching item/model/texture files would be:
 ```text
 assets/slowcraft_examples/items/string_weaving.json
 assets/slowcraft_examples/models/item/string_weaving.json
 assets/slowcraft_examples/textures/item/string_weaving.png
 ```
 
-The item file might look like this:
+The item file:
 ```json
 {
   "model": {
@@ -315,7 +315,7 @@ The item file might look like this:
 }
 ```
 
-And the model file might look like this:
+And the model file:
 ```json
 {
   "parent": "minecraft:item/generated",
