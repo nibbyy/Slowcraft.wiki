@@ -86,7 +86,8 @@ They can be as simple as an item ID:
 }
 ```
 
-Outputs can also specify an amount, up to 99:
+<details>
+  <summary>Outputs can also specify an amount, up to 99:</summary>
 ```json
 {
   "outputs": [
@@ -111,8 +112,10 @@ The String Weaving example uses both forms:
   ]
 }
 ```
+</details>
 
-You may have up to four `outputs`:
+<details>
+  <summary>You may have up to four `outputs`:</summary>
 ```json
 {
   "outputs": [
@@ -129,8 +132,10 @@ You may have up to four `outputs`:
   ],
 }
 ```
+</details>
 
-They may also include components:
+<details>
+  <summary>They may also include components:</summary>
 ```json
 {
   "outputs": [
@@ -145,6 +150,7 @@ They may also include components:
   ]
 }
 ```
+</details>
 
 **Note:** `outputs` cannot be air, and you need at least one output.
 
