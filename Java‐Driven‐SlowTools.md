@@ -20,7 +20,7 @@ Registering a SlowTool should feel fairly similar to [registering an Item in Fab
 
 Slowcraft includes a helper method for registering Java-driven SlowTools:
 ```java
-SlowItems.registerSlowTool(identifier, config, properties)
+SlowItems.registerSlowTool(identifier, config)
 ```
 
 Unlike older versions (under 0.6), you no longer **need** to write your own registration helper. You may still do so, as explained below.
