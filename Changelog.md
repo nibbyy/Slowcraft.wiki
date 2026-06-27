@@ -4,6 +4,38 @@ This page covers Slowcraft’s major changes across each public release. Release
 
 ---
 
+## 0.6 — Compatibility and polish
+
+**Minecraft 26.1.2 / 26.2 · Fabric**
+
+Version 0.6 is mostly a cleanup and compatibility update.
+
+Nothing too dramatic, but a lot of the edges should feel nicer now.
+
+### Minecraft 26.2 support
+
+Slowcraft should now work on both Minecraft 26.1.2 and 26.2 with one mod jar.
+
+### Data-driven SlowTools
+
+The `display` field is now optional.
+
+If you leave it out, you can give your SlowTool its own item model and texture through resource files, like a normal item.
+
+The overlay can still be turned on or off with `show_overlay`.
+
+### Java API
+
+Added a public `SlowItems.registerSlowTool(...)` helper for mods that want to register Java-driven SlowTools a little more directly.
+
+### Safer internals
+
+Added more validation around SlowTool definitions, Java configs, sounds, timing, and `damage_tool_shapeless` recipes.
+
+JEI integration also handles reloads more gracefully now.
+
+---
+
 ## [0.5](https://modrinth.com/mod/slowcraft/version/0.5) — Data-Driven SlowTools
 
 **Minecraft 26.1.2 · Fabric**
