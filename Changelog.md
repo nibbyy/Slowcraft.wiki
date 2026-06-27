@@ -10,11 +10,11 @@ This page covers Slowcraft’s major changes across each public release. Release
 
 Version 0.6 is mostly a cleanup and compatibility update, also bridging the versions between 26.1.2 and 26.2 to use a single jar
 
-### Minecraft 26.2 support
+### 26.1.2/26.2 Support
 
 Slowcraft should now work on both Minecraft 26.1.2 and 26.2 with one mod jar.
 
-### Data-driven SlowTools
+### Data-driven
 
 The `display` field is now optional.
 
@@ -22,11 +22,11 @@ If you leave it out, you can give your SlowTool its own item model and texture t
 
 The overlay can still be turned on or off with `show_overlay`.
 
-### Java API
+### API
 
 Added a public `SlowItems.registerSlowTool(...)` helper for mods that want to register Java-driven SlowTools a little more directly.
 
-### Safer internals
+### Internals
 
 Added more validation around SlowTool definitions, Java configs, sounds, timing, and `damage_tool_shapeless` recipes.
 
