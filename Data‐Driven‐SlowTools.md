@@ -200,6 +200,8 @@ Your SlowTool will now look like `minecraft:string`, with Slowcraft's progressiv
 
 This is mostly a convenience field for when you just want to borrow the look of an existing item for a SlowTool.
 
+For information on adding your own item textures, check the [SlowTool Item Texture](https://github.com/nibbyy/Slowcraft/wiki/Data%E2%80%90Driven%E2%80%90SlowTools#slowtool-item-texture) section, under "Using your own item model and texture"
+
 ### `show_overlay`
 
 `show_overlay` controls whether Slowcraft draws its progressive-crafting overlay on top of the SlowTool's item texture.
