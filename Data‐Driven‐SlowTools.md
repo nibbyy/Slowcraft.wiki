@@ -280,7 +280,7 @@ This example makes the SlowTool render like `minecraft:string`, with Slowcraft's
 This is nice when you just want to borrow the look of an existing item. If you want the SlowTool to have its own texture, you can leave `display` out instead, as explained in the spoiler below.
 
 <details>
-  <summary>### Using your own item model and texture</summary>
+  <summary>Using your own item model and texture</summary>
 
 If you want the SlowTool to have its own texture, leave `display` out.
 
