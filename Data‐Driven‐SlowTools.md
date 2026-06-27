@@ -4,10 +4,19 @@ Make sure your project has [Slowcraft](https://modrinth.com/mod/slowcraft) insta
 
 This page will walk modpack and datapack authors through adding progressive crafting SlowTools to their datapack.
 
+We'll use Slowcraft's example datapack as the running example here. Its namespace is:
+```text
+slowcraft_examples
+```
+
+So the example SlowTool we'll make is:
+```text
+slowcraft_examples:string_weaving
+```
+
 ## Defining a SlowTool
 
 To add SlowTools to your datapack, place a .json at the following location:
-
 ```text
 data/<namespace>/slowcraft/slow_tool/<path>.json
 ```
@@ -15,15 +24,13 @@ data/<namespace>/slowcraft/slow_tool/<path>.json
 `<namespace>` and `<path>` are the item's definition ID.
 
 For example:
-
 ```text
-data/examplemod/slowcraft/slow_tool/string_weaving.json
+data/slowcraft_examples/slowcraft/slow_tool/string_weaving.json
 ```
 
 Would create a SlowTool item with the definition ID:
-
 ```text
-examplemod:string_weaving
+slowcraft_examples:string_weaving
 ```
 
 You'll use this definition ID later when creating a recipe for your SlowTool.
@@ -32,6 +39,7 @@ You'll use this definition ID later when creating a recipe for your SlowTool.
 
 ## Example Definition
 
+Here is the String Weaving definition from the example datapack, plus some extra fields:
 ```json
 {
   "display": "minecraft:string",
@@ -51,6 +59,8 @@ You'll use this definition ID later when creating a recipe for your SlowTool.
   "show_overlay": true
 }
 ```
+
+This creates a SlowTool that looks like string, takes 30 seconds to finish, and gives the player White Wool and 2 Sticks.
 
 ## Definition Fields
 
@@ -88,6 +98,20 @@ Outputs can also specify an amount, up to 99:
 }
 ```
 
+The String Weaving example uses both forms:
+
+```json
+{
+  "outputs": [
+    "minecraft:white_wool",
+    {
+      "id": "minecraft:stick",
+      "count": 2
+    }
+  ]
+}
+```
+
 You may have up to four `outputs`:
 ```json
 {
@@ -113,16 +137,16 @@ They may also include components:
     {
       "id": "minecraft:stick",
       "components": {
-        "minecraft:enchantable": {
-          "value": 10
+        "minecraft:custom_name": {
+          "text": "A Very Important Stick"
         }
       }
     }
-  ],
+  ]
 }
 ```
 
-**Note:** `outputs` cannot be air
+**Note:** `outputs` cannot be air, and you need at least one output.
 
 ### `use_time`
 
@@ -156,9 +180,9 @@ You can also use translated text components, for language files.
 
 ### `display`
 
-An optional field which assigns our SlowTool's texture as an existing item's texture underneath the progressive-crafting overlay.
+`display` is optional, and lets your SlowTool borrow the look of an existing item.
 
-This is defined as an item ID, such as:
+This is defined as an item ID, such as in our String Weaving example:
 ```json
 "minecraft:string"
 ```
@@ -202,7 +226,7 @@ Behind the scenes, data-driven SlowTools are built using data components on a te
 
 This means for your SlowTool's recipe, the result should be item ID `slowcraft:slowtool`, with your SlowTool definition ID placed in the `slowcraft:slow_tool` components field.
 
-Using a shaped recipe as an example:
+Here is the String Weaving recipe from the example datapack:
 
 ```json
 {
@@ -217,43 +241,101 @@ Using a shaped recipe as an example:
   "result": {
     "id": "slowcraft:slowtool",
     "components": {
-      "slowcraft:slow_tool": "examplemod:string_weaving"
+      "slowcraft:slow_tool": "slowcraft_examples:string_weaving"
     }
   }
 }
 ```
 
-The important bit is the last part. The `result` of the recipe is `slowcraft:slowtool`, and under `components` we add `slowcraft:slow_tool` pointing to your SlowTool's definition ID as `<namespace>:<path>`. In the example we've been using, that would be `examplemod:string_weaving`.
+The important bit is the last part. The `result` of the recipe is `slowcraft:slowtool`, and under `components` we add `slowcraft:slow_tool` pointing to your SlowTool's definition ID as `<namespace>:<path>`.
 
 In the example we've been using, that would be:
 ```text
-examplemod:string_weaving
+slowcraft_examples:string_weaving
 ```
 
-**Note:** If you're unsure what your SlowTool's definition ID is, use `/slowcraft list`. This should list any registered SlowTool definition .json's in `data/<namespace>/slowcraft/slow_tool/`
+**Note:** If you're unsure what your SlowTool's definition ID is, use `/slowcraft list`
 
 ## SlowTool Item Texture
 
-If you leave the `display` field out, Slowcraft will instead look for an item model using your SlowTool's definition ID, just like a normal datapack item.
+There are two ways to decide what a data-driven SlowTool looks like.
 
-So our example definition definition:
+The simplest way is to use the `display` field:
+```json
+{
+  "display": "minecraft:string"
+}
+```
+This example makes the SlowTool render like `minecraft:string`, with Slowcraft's overlay drawn on top by default.
+
+This is nice when you just want to borrow the look of an existing item. If you want the SlowTool to have its own texture, you can leave `display` out instead, as explained in the spoiler below.
+
+<details>
+  <summary>### Using your own item model and texture</summary>
+
+If you want the SlowTool to have its own texture, leave `display` out.
+
+When `display` is omitted, Slowcraft looks for an item model using the SlowTool's definition ID.
+
+For String Weaving, the definition file is:
 ```text
-data/examplemod/slowcraft/slow_tool/string_weaving.json
+data/slowcraft_examples/slowcraft/slow_tool/string_weaving.json
 ```
 
-Has the definition ID:
+So the definition ID is:
 ```text
-examplemod:string_weaving
+slowcraft_examples:string_weaving
 ```
 
-And can use item model/resource files for:
+So the matching item/model/texture files would be something like:
 ```text
-examplemod:string_weaving
+assets/slowcraft_examples/items/string_weaving.json
+assets/slowcraft_examples/models/item/string_weaving.json
+assets/slowcraft_examples/textures/item/string_weaving.png
 ```
 
-This lets you give a data-driven SlowTool its own texture, like a normal item, instead of borrowing one from an existing item.
+The item file might look like this:
+```json
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "slowcraft_examples:item/string_weaving"
+  }
+}
+```
 
-If you need more information, check the [Minecraft Wiki's datapack page](https://minecraft.wiki/w/Data_pack) page.
+And the model file might look like this:
+```json
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "slowcraft_examples:item/string_weaving"
+  }
+}
+```
+
+The names are just examples, but the idea is:
+- the SlowTool definition is in `data/...`
+- the item/model/texture files is in `assets/...`
+- the definition ID is what connects them together
+
+So this is more like making item textures through a resource pack, not through a datapack alone.
+
+If you're new to pack file layouts, the Minecraft Wiki pages for [datapacks](https://minecraft.wiki/w/Data_pack) and [resource packs](https://minecraft.wiki/w/Resource_pack) are good references.
+</details>
+
+### Hiding the overlay
+
+By default, Slowcraft draws its progressive-crafting overlay on top of the item.
+
+If your custom texture already looks how you want, you can turn the overlay off:
+```json
+{
+  "show_overlay": false
+}
+```
+
+This works whether you're using `display`, or your own item model and texture files.
 
 ## Reloading
 
