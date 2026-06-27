@@ -8,9 +8,7 @@ This page covers Slowcraft’s major changes across each public release. Release
 
 **Minecraft 26.1.2 / 26.2 · Fabric**
 
-Version 0.6 is mostly a cleanup and compatibility update.
-
-Nothing too dramatic, but a lot of the edges should feel nicer now.
+Version 0.6 is mostly a cleanup and compatibility update, also bridging the versions between 26.1.2 and 26.2 to use a single jar
 
 ### Minecraft 26.2 support
 
@@ -20,7 +18,7 @@ Slowcraft should now work on both Minecraft 26.1.2 and 26.2 with one mod jar.
 
 The `display` field is now optional.
 
-If you leave it out, you can give your SlowTool its own item model and texture through resource files, like a normal item.
+If you leave it out, you can give your SlowTool its own item model and texture through resource files, like a normal datapack/resource pack item.
 
 The overlay can still be turned on or off with `show_overlay`.
 
