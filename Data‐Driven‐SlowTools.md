@@ -1,7 +1,5 @@
 # Creating Data-Driven SlowTools
 
-**Note:** The 'display' field is being reworked to be optional, so data-driven SlowTools can have a custom item texture like other datapack-registered items.
-
 Make sure your project has [Slowcraft](https://modrinth.com/mod/slowcraft) installed!
 
 This page will walk modpack and datapack authors through adding progressive crafting SlowTools to their datapack.
@@ -58,36 +56,18 @@ You'll use this definition ID later when creating a recipe for your SlowTool.
 
 | Field | Required | Default | Description |
 | --- | --- | --- | --- |
-| `display` | Yes | — | An item to use as the texture for the SlowTool. An overlay is placed on top of the texture |
 | `outputs` | Yes | — | The item(s) to give to the player when the craft finishes; 1-4 `outputs` are allowed |
 | `use_time` | Yes | — | Sets the amount of time the SlowTool takes to craft in seconds; must be at least `1` |
+| `display` | No | — | An item to use as the texture for the SlowTool. An overlay is placed on top of the texture |
 | `name` | No | `slowtool` | Sets the item's name. Can be translatable |
 | `exclude_from_creative` | No | `false` | Removes the SlowTool from Slowcraft's creative tab |
 | `show_overlay` | No | `true` | When false, the overlay is not placed over top of the item's texture |
 
-### `display`
-
-For the `display` field, use an item ID:
-
-```json
-"minecraft:string"
-```
-
-Your SlowTool will now look like `minecraft:string`, with Slowcraft's progressive-crafting overlay drawn on top of it. You can define items from installed mods as well.
-
-If you don't want the overlay, you can disable it:
-
-```json
-{
-  "display": "minecraft:string",
-  "show_overlay": false
-}
-```
-
 ### `outputs`
 
-`outputs` is an array `[]`, and are defined as item IDs:
+`outputs` is an array `[]`
 
+They can be as simple as an item ID:
 ```json
 {
   "outputs": [
@@ -97,7 +77,6 @@ If you don't want the overlay, you can disable it:
 ```
 
 Outputs can also specify an amount, up to 99:
-
 ```json
 {
   "outputs": [
@@ -110,7 +89,6 @@ Outputs can also specify an amount, up to 99:
 ```
 
 You may have up to four `outputs`:
-
 ```json
 {
   "outputs": [
@@ -129,7 +107,6 @@ You may have up to four `outputs`:
 ```
 
 They may also include components:
-
 ```json
 {
   "outputs": [
@@ -144,6 +121,80 @@ They may also include components:
   ],
 }
 ```
+
+**Note:** `outputs` cannot be air
+
+### `use_time`
+
+`use_time` is how long the SlowTool takes to finish, in seconds.
+
+```json
+{
+  "use_time": 30
+}
+```
+
+This means the SlowTool would take 30 seconds to complete.
+
+`use_time` must be at least `1`.
+
+### `name`
+
+Optional, but highly recommended. If you leave it out, the item will have the default name `SlowTool`.
+
+You can give it a custom name by adding the `name` field:
+```json
+{
+  "name": {
+    "text": "String Weaving",
+    "italic": false
+  }
+}
+```
+
+You can also use translated text components, for language files.
+
+### `display`
+
+An optional field which assigns our SlowTool's texture as an existing item's texture underneath the progressive-crafting overlay.
+
+This is defined as an item ID, such as:
+```json
+"minecraft:string"
+```
+
+Your SlowTool will now look like `minecraft:string`, with Slowcraft's progressive-crafting overlay drawn on top of it. You can define items from installed mods as well.
+
+This is mostly a convenience field for when you just want to borrow the look of an existing item for a SlowTool.
+
+### `show_overlay`
+
+`show_overlay` controls whether Slowcraft draws its progressive-crafting overlay on top of the SlowTool's item texture.
+
+By default, this is `true`.
+
+If you want the SlowTool to only use its own item texture, set it to false:
+```json
+{
+  "show_overlay": false
+}
+```
+
+This works whether you're using `display`, or your own item model/resource files.
+
+### `exclude_from_creative`
+
+Data-driven SlowTools are added to Slowcraft's creative tab automatically.
+
+If you're adding the item to your own tab, or don't want it visible in Creative, add:
+
+```json
+{
+  "exclude_from_creative": true
+}
+```
+
+This only hides it from Slowcraft's tab. Recipes and commands will still work.
 
 ## Creating a SlowTool Recipe
 
@@ -174,25 +225,41 @@ Using a shaped recipe as an example:
 
 The important bit is the last part. The `result` of the recipe is `slowcraft:slowtool`, and under `components` we add `slowcraft:slow_tool` pointing to your SlowTool's definition ID as `<namespace>:<path>`. In the example we've been using, that would be `examplemod:string_weaving`.
 
-**Note:** If you're unsure what your SlowTool's definition ID is, use `/slowcraft list`. This should list any registered SlowTool definition .json's in `data/<namespace>/slowcraft/slow_tool/`
-
-## Creative Tab
-
-Data-driven SlowTools are added to Slowcraft's creative tab automatically.
-
-If you're adding the item to your own tab, or don't want it visible in Creative, add:
-
-```json
-  {
-    "exclude_from_creative": true
-  }
+In the example we've been using, that would be:
+```text
+examplemod:string_weaving
 ```
 
-This only hides it from Slowcraft's tab. Recipes and commands will still work.
+**Note:** If you're unsure what your SlowTool's definition ID is, use `/slowcraft list`. This should list any registered SlowTool definition .json's in `data/<namespace>/slowcraft/slow_tool/`
+
+## SlowTool Item Texture
+
+If you leave the `display` field out, Slowcraft will instead look for an item model using your SlowTool's definition ID, just like a normal datapack item.
+
+So our example definition definition:
+```text
+data/examplemod/slowcraft/slow_tool/string_weaving.json
+```
+
+Has the definition ID:
+```text
+examplemod:string_weaving
+```
+
+And can use item model/resource files for:
+```text
+examplemod:string_weaving
+```
+
+This lets you give a data-driven SlowTool its own texture, like a normal item, instead of borrowing one from an existing item.
+
+If you need more information, check the [Minecraft Wiki's datapack page](https://minecraft.wiki/w/Data_pack) page.
 
 ## Reloading
 
-A normal `/reload` will not load a new definition. You'll need to restart the world/server for any changes made to them.
+SlowTool definitions are datapack data, so you can use `/reload` after changing them.
+
+If a definition's `use_time` changes, existing SlowTool stacks will try to adjust their saved progress safely.
 
 ## Example Datapack
 
